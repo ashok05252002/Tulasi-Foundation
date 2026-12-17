@@ -1,26 +1,153 @@
+/**
+ * Tulasi Foundation - Confirmed Public Project Portfolio
+ * Verified against page 5 of the Tulasi Foundation presentation PDF.
+ *
+ * Note: The presentation mentions 5 completed AJRA Garden projects in Kanyakumari
+ * district, naming 3 completed projects (Asaripallam, Marthandam, Allamkottai) and
+ * 1 ongoing project (Karunkulam). Missing project details are not invented and
+ * remain flagged for client confirmation.
+ */
+
 export const mockProjects = [
   {
-    id: 'limelight',
-    name: 'Limelight',
-    location: 'Tamil Nadu',
+    id: 'ajra-garden-karunkulam',
+    name: 'AJRA Garden — Karunkulam',
+    shortName: 'AJRA Garden',
+    location: 'Karunkulam, Kanyakumari District',
     projectType: 'Plotted Development',
-    totalArea: 'Residential Layout',
-    units: 'Multiple plots',
-    approval: 'Project details on request',
-    plotPrice: 'Price on request',
-    villaPrice: 'Site visit available',
-    loan: 'Assistance on request',
+    totalArea: 'Details on request',
+    units: 'Details on request',
+    approval: 'DTCP-approved planning (details on request)',
+    plotPrice: 'Enquire for details',
+    villaPrice: 'Enquire for details',
+    loan: 'Details on request',
     shortDescription:
-      'A calm residential layout framed by established neighbourhoods, internal roads and a lush coconut grove.',
+      'Ongoing AJRA Garden development in Karunkulam, Kanyakumari district, planned with DTCP approvals and transparent dealing.',
     description:
-      'Limelight is presented through real aerial photography so visitors can understand the site, its road network and the surrounding neighbourhood before planning a visit.',
-    coverImage: '/projects/limelight/limelight-2.webp',
-    previewVideo: '/videos/projects/project-1-preview.mp4',
-    sideImage: '/projects/limelight/limelight-4.webp',
+      'AJRA Garden at Karunkulam is an ongoing development in Kanyakumari district by Tulasi Foundation. Contact our Nagercoil office for current availability, layout details, and site visit scheduling.',
+    coverImage: '/projects/ajra-garden/karunkulam.jpg',
+    sideImage: '/projects/ajra-garden/karunkulam.jpg',
     priceRange: 'Enquire for details',
     status: 'Ongoing',
     category: 'ongoing',
     statusCategory: 'ongoing',
+    conceptModel: '/models/concept-villa.glb',
+    conceptModelTitle: 'Illustrative Villa Concept',
+    conceptModelDescription:
+      'Explore this interactive sample villa exterior as an illustrative architectural concept. It is not an actual completed Tulasi Foundation villa or a fixed construction specification.',
+    conceptModelRotationY: 0,
+    galleryImages: ['/projects/ajra-garden/karunkulam.jpg'],
+    floorPlanImages: [],
+    surroundingFeatures: {},
+  },
+  {
+    id: 'ajra-garden-asaripallam',
+    name: 'AJRA Garden — Asaripallam',
+    shortName: 'AJRA Garden',
+    location: 'Asaripallam, Kanyakumari District',
+    projectType: 'Plotted Development',
+    totalArea: 'Details on request',
+    units: 'Completed',
+    approval: 'DTCP-approved layout',
+    plotPrice: 'Completed Project',
+    villaPrice: 'Enquire for details',
+    loan: 'Details on request',
+    shortDescription:
+      'Completed AJRA Garden residential development in Asaripallam, Kanyakumari district.',
+    description:
+      'AJRA Garden at Asaripallam is one of Tulasi Foundation’s completed residential developments in Kanyakumari district, delivered with clear planning and quality execution.',
+    coverImage: '/projects/ajra-garden/asaripallam.jpg',
+    sideImage: '/projects/ajra-garden/asaripallam.jpg',
+    priceRange: 'Completed Project',
+    status: 'Completed',
+    category: 'completed',
+    statusCategory: 'completed',
+    galleryImages: ['/projects/ajra-garden/asaripallam.jpg'],
+    floorPlanImages: [],
+    surroundingFeatures: {},
+  },
+  {
+    id: 'ajra-garden-marthandam',
+    name: 'AJRA Garden — Marthandam',
+    shortName: 'AJRA Garden',
+    location: 'Marthandam, Kanyakumari District',
+    projectType: 'Plotted Development',
+    totalArea: 'Details on request',
+    units: 'Completed',
+    approval: 'DTCP-approved layout',
+    plotPrice: 'Completed Project',
+    villaPrice: 'Enquire for details',
+    loan: 'Details on request',
+    shortDescription:
+      'Completed AJRA Garden residential development in Marthandam, Kanyakumari district.',
+    description:
+      'AJRA Garden at Marthandam is a completed residential project in Kanyakumari district by Tulasi Foundation, reflecting our approvals-first approach and honest dealing.',
+    coverImage: '/projects/ajra-garden/marthandam.jpg',
+    sideImage: '/projects/ajra-garden/marthandam.jpg',
+    priceRange: 'Completed Project',
+    status: 'Completed',
+    category: 'completed',
+    statusCategory: 'completed',
+    galleryImages: ['/projects/ajra-garden/marthandam.jpg'],
+    floorPlanImages: [],
+    surroundingFeatures: {},
+  },
+  {
+    id: 'ajra-garden-allamkottai',
+    name: 'AJRA Garden — Allamkottai',
+    shortName: 'AJRA Garden',
+    location: 'Allamkottai, Kanyakumari District',
+    projectType: 'Plotted Development',
+    totalArea: 'Details on request',
+    units: 'Completed',
+    approval: 'DTCP-approved layout',
+    plotPrice: 'Completed Project',
+    villaPrice: 'Enquire for details',
+    loan: 'Details on request',
+    shortDescription:
+      'Completed AJRA Garden residential development in Allamkottai, Kanyakumari district.',
+    description:
+      'AJRA Garden at Allamkottai is a completed development in Kanyakumari district, built by Tulasi Foundation from layout planning to handover.',
+    coverImage: '/projects/ajra-garden/allamkottai.jpg',
+    sideImage: '/projects/ajra-garden/allamkottai.jpg',
+    priceRange: 'Completed Project',
+    status: 'Completed',
+    category: 'completed',
+    statusCategory: 'completed',
+    galleryImages: ['/projects/ajra-garden/allamkottai.jpg'],
+    floorPlanImages: [],
+    surroundingFeatures: {},
+  },
+];
+
+/**
+ * Unverified legacy/placeholder project records kept separate from the
+ * confirmed public-facing portfolio so existing routes and media assets remain intact
+ * pending client confirmation.
+ */
+export const unverifiedArchiveProjects = [
+  {
+    id: 'limelight',
+    name: 'Limelight',
+    location: 'Tamil Nadu (Unverified)',
+    projectType: 'Plotted Development',
+    totalArea: 'Details on request',
+    units: 'Details on request',
+    approval: 'Requires client confirmation',
+    plotPrice: 'Price on request',
+    villaPrice: 'Site visit available',
+    loan: 'Details on request',
+    shortDescription:
+      'Archived concept/project record preserved pending client confirmation.',
+    description:
+      'This record is preserved from the earlier prototype and awaits client confirmation before public listing.',
+    coverImage: '/projects/limelight/limelight-2.webp',
+    previewVideo: '/videos/projects/project-1-preview.mp4',
+    sideImage: '/projects/limelight/limelight-4.webp',
+    priceRange: 'Enquire for details',
+    status: 'Unverified Archive',
+    category: 'archive',
+    statusCategory: 'archive',
     galleryImages: [
       '/projects/limelight/limelight-1.webp',
       '/projects/limelight/limelight-2.webp',
@@ -32,56 +159,35 @@ export const mockProjects = [
       '/projects/limelight/limelight-8.webp',
     ],
     floorPlanImages: [],
-    surroundingFeatures: {
-      schools: {
-        image: '/projects/limelight/limelight-3.webp',
-        list: ['Established residential neighbourhood', 'Easy road access'],
-      },
-      colleges: {
-        image: '/projects/limelight/limelight-5.webp',
-        list: ['Local institutions within driving reach'],
-      },
-      hospitals: {
-        image: '/projects/limelight/limelight-1.webp',
-        list: ['Healthcare access in the surrounding town'],
-      },
-      companies: {
-        image: '/projects/limelight/limelight-8.webp',
-        list: ['Connected to nearby commercial areas'],
-      },
-    },
+    surroundingFeatures: {},
   },
   {
     id: 'project-02',
     name: 'Project 02',
-    location: 'Tamil Nadu',
+    location: 'Tamil Nadu (Unverified)',
     projectType: 'Villas',
     totalArea: 'Coming soon',
     units: 'Coming soon',
-    approval: 'Details on request',
+    approval: 'Requires client confirmation',
     plotPrice: 'Price on request',
     villaPrice: 'Price on request',
-    loan: 'Assistance on request',
+    loan: 'Details on request',
     shortDescription:
-      'A villa-led residential concept with generous open space and a contemporary architectural character.',
+      'Illustrative villa concept preserved pending client confirmation.',
     description:
-      'Project information and media can be replaced here once the final project assets are supplied.',
+      'This record is preserved from the earlier prototype and awaits client confirmation.',
     coverImage: '/projects/project-02/cover.webp',
     previewVideo: '/videos/projects/project-2-preview.mp4',
     sideImage: '/projects/project-02/side.webp',
     priceRange: 'Enquire for details',
-    status: 'Ongoing',
-    category: 'ongoing',
-    statusCategory: 'ongoing',
-
-    // Optional interactive concept model. This is an illustrative design example,
-    // not an actual completed Tulasi villa.
+    status: 'Unverified Archive',
+    category: 'archive',
+    statusCategory: 'archive',
     conceptModel: '/models/concept-villa.glb',
     conceptModelTitle: 'Build what you imagine.',
     conceptModelDescription:
-      'Explore this interactive sample villa exterior as design inspiration for what could be created on your plot. It is an illustrative concept model, not an actual completed Tulasi villa or a fixed construction specification.',
+      'Explore this interactive sample villa exterior as an illustrative architectural concept, not an actual completed Tulasi villa.',
     conceptModelRotationY: 0,
-
     galleryImages: [
       '/projects/project-02/gallery-1.webp',
       '/projects/project-02/gallery-2.webp',
@@ -93,25 +199,23 @@ export const mockProjects = [
   {
     id: 'project-03',
     name: 'Project 03',
-    location: 'Tamil Nadu',
+    location: 'Tamil Nadu (Unverified)',
     projectType: 'Plotted Development',
     totalArea: 'Coming soon',
     units: 'Coming soon',
-    approval: 'Details on request',
+    approval: 'Requires client confirmation',
     plotPrice: 'Price on request',
     villaPrice: 'Price on request',
-    loan: 'Assistance on request',
-    shortDescription:
-      'A modern residential address designed around light, landscape and effortless everyday access.',
-    description:
-      'Project information and media can be replaced here once the final project assets are supplied.',
+    loan: 'Details on request',
+    shortDescription: 'Archived placeholder record preserved pending client confirmation.',
+    description: 'This record is preserved from the earlier prototype and awaits client confirmation.',
     coverImage: '/projects/project-03/cover.webp',
     previewVideo: '/videos/hero/tulasi-hero.mp4',
     sideImage: '/projects/project-03/side.webp',
     priceRange: 'Enquire for details',
-    status: 'Upcoming',
-    category: 'upcoming',
-    statusCategory: 'upcoming',
+    status: 'Unverified Archive',
+    category: 'archive',
+    statusCategory: 'archive',
     galleryImages: [
       '/projects/project-03/gallery-1.webp',
       '/projects/project-03/gallery-2.webp',
@@ -123,28 +227,22 @@ export const mockProjects = [
   {
     id: 'project-04',
     name: 'Project 04',
-    location: 'Tamil Nadu',
+    location: 'Tamil Nadu (Unverified)',
     projectType: 'Plotted Development',
     totalArea: 'Coming soon',
     units: 'Coming soon',
-    approval: 'Details on request',
+    approval: 'Requires client confirmation',
     plotPrice: 'Price on request',
     villaPrice: 'Price on request',
-    loan: 'Assistance on request',
-    shortDescription:
-      'A green residential development focused on connectivity, clarity and long-term value.',
-    description:
-      'Project information can be updated here when the final project details are ready.',
-
-    // Project 04 intentionally has NO previewVideo.
-    // The project listing will always show this image instead.
+    loan: 'Details on request',
+    shortDescription: 'Archived placeholder record preserved pending client confirmation.',
+    description: 'This record is preserved from the earlier prototype and awaits client confirmation.',
     coverImage: '/projects/project-04/project-4-cover.webp',
     sideImage: '/projects/project-04/project-4-cover.webp',
-
     priceRange: 'Enquire for details',
-    status: 'Completed',
-    category: 'completed',
-    statusCategory: 'completed',
+    status: 'Unverified Archive',
+    category: 'archive',
+    statusCategory: 'archive',
     galleryImages: ['/projects/project-04/project-4-cover.webp'],
     floorPlanImages: [],
     surroundingFeatures: {},
@@ -152,29 +250,28 @@ export const mockProjects = [
   {
     id: 'project-05',
     name: 'Tulasi Enclave',
-    location: 'Tamil Nadu',
+    location: 'Tamil Nadu (Unverified)',
     projectType: 'Masterplanned Villas',
-    totalArea: '15 Acres',
-    units: '48 Units Completed',
-    approval: 'DTCP & RERA Approved',
-    plotPrice: 'Delivered',
-    villaPrice: 'Delivered',
-    loan: 'Approved by major banks',
-    shortDescription:
-      'A hillside masterplanned community delivered with landscaped avenues, modern villa construction, and scenic mountain views.',
-    description:
-      'Tulasi Enclave represents our completed vision of harmonious hillside living, where civil engineering precision meets natural serenity.',
+    totalArea: 'Requires client confirmation',
+    units: 'Requires client confirmation',
+    approval: 'Requires client confirmation',
+    plotPrice: 'Details on request',
+    villaPrice: 'Details on request',
+    loan: 'Details on request',
+    shortDescription: 'Archived prototype record preserved pending client confirmation.',
+    description: 'This record is preserved from the earlier prototype and awaits client confirmation.',
     coverImage: '/photos/project.png',
     sideImage: '/photos/project.png',
-    priceRange: 'Completed & Handed Over',
-    status: 'Completed',
-    category: 'completed',
-    galleryImages: [
-      '/photos/project.png',
-      '/projects/limelight/limelight-1.webp',
-      '/projects/limelight/limelight-2.webp',
-    ],
+    priceRange: 'Details on request',
+    status: 'Unverified Archive',
+    category: 'archive',
+    statusCategory: 'archive',
+    galleryImages: ['/photos/project.png'],
     floorPlanImages: [],
     surroundingFeatures: {},
   },
 ];
+
+export const findProjectById = (projectId) =>
+  mockProjects.find((item) => item.id === projectId) ||
+  unverifiedArchiveProjects.find((item) => item.id === projectId);

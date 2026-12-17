@@ -22,35 +22,7 @@ const Header = () => {
   const solid = !onHome || scrolled;
   const text = solid ? 'text-[#102c1c]' : 'text-white';
 
-  const handleLivingClick = (e) => {
-    e.preventDefault();
-    setOpen(false);
-    if (onHome) {
-      const element = document.querySelector('#living');
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        window.history.pushState(null, '', '#living');
-      }
-    } else {
-      navigate('/#living');
-    }
-  };
-
-  const handleStandardClick = (e) => {
-    e.preventDefault();
-    setOpen(false);
-    if (onHome) {
-      const element = document.querySelector('#standard');
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        window.history.pushState(null, '', '#standard');
-      }
-    } else {
-      navigate('/#standard');
-    }
-  };
-
-  const handleEnquireClick = (e) => {
+  const handleContactClick = (e) => {
     e.preventDefault();
     setOpen(false);
     if (onHome) {
@@ -83,7 +55,7 @@ const Header = () => {
             : 'bg-white/5 backdrop-blur-[2px]'
         }`}
       >
-        {/* Brand Logo - Navigates to / */}
+        {/* Brand Logo */}
         <Link
           to="/"
           onClick={handleHomeClick}
@@ -102,12 +74,12 @@ const Header = () => {
           </span>
         </Link>
 
-        {/* Navigation - Visible on half-screen, tablet and desktop (sm and up) */}
-        <div className="hidden items-center gap-3 sm:flex md:gap-6 lg:gap-8">
+        {/* Desktop & Tablet Navigation: Home, About Us, Our Projects, Partner With Us, Contact Us */}
+        <div className="hidden items-center gap-4 lg:flex xl:gap-8">
           <Link
             to="/"
             onClick={handleHomeClick}
-            className={`text-xs sm:text-sm font-medium transition-opacity hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
+            className={`text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
               onHome ? 'font-semibold underline underline-offset-8 decoration-[#1d6b3e]' : ''
             }`}
           >
@@ -115,47 +87,48 @@ const Header = () => {
           </Link>
 
           <Link
-            to="/projects"
-            onClick={() => setOpen(false)}
-            className={`text-xs sm:text-sm font-medium transition-opacity hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
-              location.pathname === '/projects' ? 'font-semibold underline underline-offset-8 decoration-[#1d6b3e]' : ''
-            }`}
-          >
-            Projects
-          </Link>
-
-          <a
-            href={onHome ? '#living' : '/#living'}
-            onClick={handleLivingClick}
-            className={`text-xs sm:text-sm font-medium transition-opacity hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text}`}
-          >
-            Offerings
-          </a>
-
-          <a
-            href={onHome ? '#standard' : '/#standard'}
-            onClick={handleStandardClick}
-            className={`text-xs sm:text-sm font-medium transition-opacity hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text}`}
-          >
-            Why Tulasi
-          </a>
-
-          <Link
             to="/about"
             onClick={() => setOpen(false)}
-            className={`text-xs sm:text-sm font-medium transition-opacity hover:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
+            className={`text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
               location.pathname === '/about' ? 'font-semibold underline underline-offset-8 decoration-[#1d6b3e]' : ''
             }`}
           >
-            About
+            About Us
           </Link>
+
+          <Link
+            to="/projects"
+            onClick={() => setOpen(false)}
+            className={`text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
+              location.pathname === '/projects' ? 'font-semibold underline underline-offset-8 decoration-[#1d6b3e]' : ''
+            }`}
+          >
+            Our Projects
+          </Link>
+
+          <Link
+            to="/partnership"
+            onClick={() => setOpen(false)}
+            className={`text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
+              location.pathname === '/partnership' ? 'font-semibold underline underline-offset-8 decoration-[#D6B563]' : ''
+            }`}
+          >
+            Partner With Us
+          </Link>
+
+          <a
+            href={onHome ? '#contact' : '/#contact'}
+            onClick={handleContactClick}
+            className={`text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text}`}
+          >
+            Contact Us
+          </a>
         </div>
 
         {/* Action Controls & Mobile Toggle */}
         <div className="flex items-center gap-2">
-          {/* Quick-switch button visible on narrow mobile (<sm) to effortlessly jump between Home and Projects */}
           <Link
-            to={onHome ? '/projects' : '/'}
+            to={location.pathname === '/partnership' ? '/projects' : '/partnership'}
             onClick={() => setOpen(false)}
             className={`flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold transition-all sm:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] ${
               solid
@@ -163,14 +136,13 @@ const Header = () => {
                 : 'bg-white text-[#102c1c] hover:bg-[#edf6ef]'
             }`}
           >
-            <span>{onHome ? 'Projects' : 'Home'}</span>
-            {onHome && <ArrowUpRight size={13} />}
+            <span>{location.pathname === '/partnership' ? 'Projects' : 'Partner'}</span>
+            <ArrowUpRight size={13} />
           </Link>
 
-          {/* Enquire CTA */}
           <a
             href={onHome ? '#contact' : '/#contact'}
-            onClick={handleEnquireClick}
+            onClick={handleContactClick}
             className={`hidden items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all sm:flex md:px-5 md:py-2.5 md:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] ${
               solid
                 ? 'bg-[#102c1c] text-white hover:bg-[#1d6b3e]'
@@ -180,7 +152,6 @@ const Header = () => {
             Enquire <ArrowUpRight size={15} />
           </a>
 
-          {/* Hamburger Menu Toggle (visible on tablet & mobile) */}
           <button
             className={`grid h-9 w-9 place-items-center rounded-full sm:h-10 sm:w-10 lg:hidden ${
               solid ? 'bg-[#eef2ec] text-[#102c1c]' : 'bg-white/15 text-white'
@@ -215,48 +186,50 @@ const Header = () => {
               </Link>
 
               <Link
-                to="/projects"
-                onClick={() => setOpen(false)}
-                className={`border-b border-black/10 py-4 text-2xl font-medium text-[#102c1c] flex items-center justify-between ${
-                  location.pathname === '/projects' ? 'font-bold text-[#1d6b3e]' : ''
-                }`}
-              >
-                <span>Projects</span>
-                <ArrowUpRight size={20} className="opacity-40" />
-              </Link>
-
-              <Link
                 to="/about"
                 onClick={() => setOpen(false)}
                 className={`border-b border-black/10 py-4 text-2xl font-medium text-[#102c1c] flex items-center justify-between ${
                   location.pathname === '/about' ? 'font-bold text-[#1d6b3e]' : ''
                 }`}
               >
-                <span>About</span>
+                <span>About Us</span>
+                <ArrowUpRight size={20} className="opacity-40" />
+              </Link>
+
+              <Link
+                to="/projects"
+                onClick={() => setOpen(false)}
+                className={`border-b border-black/10 py-4 text-2xl font-medium text-[#102c1c] flex items-center justify-between ${
+                  location.pathname === '/projects' ? 'font-bold text-[#1d6b3e]' : ''
+                }`}
+              >
+                <span>Our Projects</span>
+                <ArrowUpRight size={20} className="opacity-40" />
+              </Link>
+
+              <Link
+                to="/partnership"
+                onClick={() => setOpen(false)}
+                className={`border-b border-black/10 py-4 text-2xl font-medium text-[#102c1c] flex items-center justify-between ${
+                  location.pathname === '/partnership' ? 'font-bold text-[#1d6b3e]' : ''
+                }`}
+              >
+                <span>Partner With Us</span>
                 <ArrowUpRight size={20} className="opacity-40" />
               </Link>
 
               <a
-                href={onHome ? '#living' : '/#living'}
-                onClick={handleLivingClick}
+                href={onHome ? '#contact' : '/#contact'}
+                onClick={handleContactClick}
                 className="border-b border-black/10 py-4 text-2xl font-medium text-[#102c1c] flex items-center justify-between"
               >
-                <span>What We Offer</span>
-                <ArrowUpRight size={20} className="opacity-40" />
-              </a>
-
-              <a
-                href={onHome ? '#standard' : '/#standard'}
-                onClick={handleStandardClick}
-                className="border-b border-black/10 py-4 text-2xl font-medium text-[#102c1c] flex items-center justify-between"
-              >
-                <span>Why Tulasi (The Standard)</span>
+                <span>Contact Us</span>
                 <ArrowUpRight size={20} className="opacity-40" />
               </a>
 
               <a
                 href={onHome ? '#contact' : '/#contact'}
-                onClick={handleEnquireClick}
+                onClick={handleContactClick}
                 className="mt-5 flex items-center justify-between rounded-full bg-[#1d6b3e] px-5 py-4 font-semibold text-white hover:bg-[#102c1c] transition-colors"
               >
                 <span>Schedule a site visit</span> <ArrowUpRight size={18} />

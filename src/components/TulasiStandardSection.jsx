@@ -4,30 +4,30 @@ import {
   ShieldCheck,
   CheckCircle2,
   ArrowRight,
-  PhoneCall
+  PhoneCall,
 } from 'lucide-react';
 import { contactConfig } from '../config/contact';
 
-const STATS = [
+const STANDARDS = [
   {
-    value: '15+',
-    label: 'Years of Excellence',
-    detail: 'Delivering genuine, dispute-free plots across Tamil Nadu with 100% honesty.',
+    code: '01',
+    label: 'DTCP Approvals First',
+    detail: 'Clear layout planning and statutory approvals handled before construction begins.',
   },
   {
-    value: '3,500+',
-    label: 'Happy Plot Owners',
-    detail: 'Middle-class families and smart investors living peacefully in our layouts.',
+    code: '02',
+    label: 'Quality Construction',
+    detail: 'Consistent workmanship and materials across plotted layouts, villas, and apartments.',
   },
   {
-    value: '100%',
-    label: 'Clear Legal Titles',
-    detail: '30-year parent document history vetted by senior High Court advocates.',
+    code: '03',
+    label: 'In-House Execution',
+    detail: 'Architecture, construction, interiors, security, and handover managed by our own teams.',
   },
   {
-    value: '100%',
-    label: 'DTCP & RERA Approved',
-    detail: 'Fully authorized layout plans with wide roads. Zero risk of government notices.',
+    code: '04',
+    label: 'Transparent Dealing',
+    detail: 'Clear communication, documented terms, and direct accountability from one trusted developer.',
   },
 ];
 
@@ -49,13 +49,13 @@ const TulasiStandardSection = () => {
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full bg-[#102c1c]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d6b3e] mb-4">
               <ShieldCheck size={14} className="text-[#1d6b3e]" />
-              03 · WHY FAMILIES TRUST US
+              03 · THE TULASI STANDARD
             </div>
-            <h2 className="font-display text-[clamp(2.4rem,5vw,5rem)] font-light leading-[0.96] tracking-[-0.04em] text-[#102c1c]">
-              Buying Land Made Simple, Safe & Honest.
+            <h2 className="font-display text-[clamp(2.4rem,5vw,4.8rem)] font-light leading-[0.96] tracking-[-0.04em] text-[#102c1c]">
+              Clear Approvals, Honest Dealing &amp; Quality Construction.
             </h2>
             <p className="mt-4 text-base md:text-lg text-[#3d5345] leading-relaxed max-w-2xl">
-              Buying a plot is one of life’s biggest decisions. You shouldn't have to worry about fake documents, confusing legal terms, or unapproved layouts. Here is how we make sure your hard-earned money stays 100% safe.
+              From DTCP-approved layouts to finished villas, our focus is straightforward: sound planning, documented clarity, and one experienced developer accountable from start to handover.
             </p>
           </div>
 
@@ -65,7 +65,7 @@ const TulasiStandardSection = () => {
               onClick={scrollToContact}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#102c1c] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all hover:bg-[#1d6b3e] shadow-[0_4px_16px_rgba(16,44,28,0.12)] text-center"
             >
-              <span>Verify Documents Free</span>
+              <span>Speak With Our Team</span>
               <ArrowRight size={15} />
             </a>
             <a
@@ -78,11 +78,11 @@ const TulasiStandardSection = () => {
           </div>
         </div>
 
-        {/* 4 Proof Stats Row */}
+        {/* 4 Core Standards Row */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {STATS.map((stat, i) => (
+          {STANDARDS.map((item, i) => (
             <motion.div
-              key={stat.label}
+              key={item.label}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
@@ -90,16 +90,16 @@ const TulasiStandardSection = () => {
               className="group rounded-2xl border border-[#102c1c]/10 bg-white p-6 md:p-7 shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition-all hover:border-[#1d6b3e]/40 hover:shadow-[0_8px_24px_rgba(29,107,62,0.08)]"
             >
               <div className="flex items-baseline justify-between">
-                <div className="font-display text-4xl sm:text-5xl font-light text-[#102c1c] tracking-tight group-hover:text-[#1d6b3e] transition-colors">
-                  {stat.value}
+                <div className="font-display text-3xl sm:text-4xl font-light text-[#102c1c] tracking-tight group-hover:text-[#1d6b3e] transition-colors">
+                  {item.code}
                 </div>
                 <CheckCircle2 size={18} className="text-[#1d6b3e]/60 group-hover:text-[#1d6b3e] transition-colors" />
               </div>
               <div className="mt-3 text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#1d6b3e]">
-                {stat.label}
+                {item.label}
               </div>
               <p className="mt-2 text-xs leading-5 text-[#5c6860]">
-                {stat.detail}
+                {item.detail}
               </p>
             </motion.div>
           ))}
@@ -110,4 +110,3 @@ const TulasiStandardSection = () => {
 };
 
 export default TulasiStandardSection;
-

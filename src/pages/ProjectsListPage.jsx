@@ -12,7 +12,7 @@ const TABS = [
     label: 'ONGOING PROJECTS',
     titleWord: 'Ongoing',
     description:
-      "Plotted communities currently under development — secure your plot early in Coimbatore's fastest-growing corridors.",
+      'Ongoing AJRA Garden development in Kanyakumari district — enquire for current availability and site visit details.',
   },
   {
     id: 'upcoming',
@@ -26,7 +26,7 @@ const TABS = [
     label: 'COMPLETED PROJECTS',
     titleWord: 'Completed',
     description:
-      'Successfully delivered masterplanned communities and homes handed over to happy homeowners.',
+      'Successfully delivered AJRA Garden projects in Kanyakumari district.',
   },
   {
     id: 'all',

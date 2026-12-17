@@ -1,79 +1,96 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Compass, ShieldCheck, Users, Cpu, Layers } from 'lucide-react';
+import { ArrowUpRight, MapPin, User } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import CompanyTimeline from '../components/CompanyTimeline';
+import TrackRecordSection from '../components/TrackRecordSection';
+import InHouseCapabilitiesSection from '../components/InHouseCapabilitiesSection';
+import { companyData } from '../data/companyData';
 
-// 4 Core Identity Bullets matching reference Screenshots 1 & 2
 const CORE_PILLARS = [
   {
-    title: 'The right property starts with thoughtful planning.',
+    title: 'Rooted in Kanyakumari, led by experience.',
     body: (
       <>
-        We develop <strong className="font-semibold text-[#102c1c]">DTCP and RERA-approved plots, villas, and apartments</strong>, planned around strategic growth locations, regional connectivity, high-grade infrastructure, and sustained capital appreciation.
+        Led by Managing Director{' '}
+        <strong className="font-semibold text-[#102c1c]">
+          {companyData.leadership.managingDirector.name}
+        </strong>
+        , Tulasi Foundation brings{' '}
+        <strong className="font-semibold text-[#102c1c]">
+          {companyData.experienceYears} years of real estate experience
+        </strong>{' '}
+        across land, layouts, and homes in southern Tamil Nadu.
       </>
     ),
   },
   {
-    title: 'Trust is at the heart of our customer experience.',
+    title: 'DTCP approvals first, quality construction next.',
     body: (
       <>
-        From initial consultation to clear title registration, we emphasize <strong className="font-semibold text-[#102c1c]">100% verified legal documentation, transparent processes, timely communication</strong>, and uncompromising construction execution.
+        We develop{' '}
+        <strong className="font-semibold text-[#102c1c]">
+          DTCP-approved plots, villas, and apartments
+        </strong>
+        , handling statutory planning and layout approvals before construction begins.
       </>
     ),
   },
   {
-    title: 'Expertise shapes every part of the experience.',
+    title: 'Design to delivery, under one roof.',
     body: (
       <>
-        Our multidisciplinary team brings together <strong className="font-semibold text-[#102c1c]">civil engineers, master architects, urban planners, and legal compliance experts</strong> to deliver enduring living spaces without administrative friction.
+        With our own experienced architecture team, construction execution, interiors, CCTV security, and home theatre solutions, every stage is handled by our own people — from design to handover.
       </>
     ),
   },
   {
-    title: 'Technology makes the property journey simpler and more connected.',
+    title: 'Known for honest dealing and keeping our word.',
     body: (
       <>
-        From exploring projects via interactive 3D architectural models and aerial drone footage to direct digital booking support, our platforms ensure complete visibility at every stage.
+        Having delivered{' '}
+        <strong className="font-semibold text-[#102c1c]">
+          {companyData.completedAjraDisplay} completed AJRA Garden projects
+        </strong>
+        ,{' '}
+        <strong className="font-semibold text-[#102c1c]">
+          {companyData.villasBuiltDisplay} villas
+        </strong>
+        , and{' '}
+        <strong className="font-semibold text-[#102c1c]">
+          {companyData.sqFtSoldFormatted} sq. ft. sold
+        </strong>
+        , we bring the same transparent approach to Chennai.
       </>
     ),
   },
-];
-
-// Key Metrics / Counter Bar matching Screenshot 2
-const STATS = [
-  { value: '12+', label: 'LANDMARK PROJECTS' },
-  { value: '1200+', label: 'VILLA PLOTS' },
-  { value: '1000+', label: 'HAPPY CUSTOMERS' },
-  { value: '50 Lakhs+', label: 'SQ.FT DELIVERED' },
-  { value: '10 Lakhs+', label: 'SQ.FT IN PIPELINE' },
 ];
 
 const DEVELOP_CATEGORIES = [
   {
     number: '01',
-    title: 'Plotted Layouts',
-    tagline: 'DTCP & RERA Approved',
+    title: 'Plots',
+    tagline: 'DTCP-Approved Layouts',
     description:
-      'Gated plotted developments with wide tar roads, underground electricity conduits, rainwater channels, and clean titles.',
+      'DTCP-approved residential layouts with clear planning, giving buyers and landowners statutory clarity from day one.',
     link: '/projects',
   },
   {
     number: '02',
-    title: 'Custom Villas',
-    tagline: 'Architectural Craftsmanship',
+    title: 'Villas',
+    tagline: '50+ Villas Built',
     description:
-      'Individually designed modern residences built around natural light, cross-ventilation, private gardens, and enduring finishes.',
+      'Homes built on approved land, supported by our in-house architecture, construction, interiors, and handover teams.',
     link: '/projects',
   },
   {
     number: '03',
-    title: 'Connected Communities',
-    tagline: 'Scenic & Prime Locations',
+    title: 'Apartments',
+    tagline: 'One Trusted Developer',
     description:
-      'Masterplanned neighborhoods located close to key transit highways, educational institutions, and employment corridors.',
+      'Quality construction from one trusted developer, with end-to-end accountability from planning to delivery.',
     link: '/projects',
   },
 ];
@@ -89,9 +106,7 @@ const AboutPage = () => {
       <Header />
 
       <main className="overflow-hidden">
-        {/* =========================================================
-            TOP BRAND BANNER (Inspired by Screenshot 1 top header)
-        ========================================================= */}
+        {/* TOP BRAND BANNER */}
         <section className="pt-28 pb-4 md:pt-36 md:pb-6 text-center">
           <motion.div
             initial={{ opacity: 0, y: -16 }}
@@ -100,41 +115,32 @@ const AboutPage = () => {
             className="inline-flex flex-col items-center"
           >
             <span className="font-display text-lg sm:text-xl font-bold tracking-[0.3em] text-[#102c1c]">
-              TULASI FOUNDATION
+              {companyData.name.toUpperCase()}
             </span>
             <span className="mt-1 text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.34em] text-[#1d6b3e]">
-              BUILT AROUND BETTER LIVING
+              {companyData.tagline.toUpperCase()}
             </span>
           </motion.div>
         </section>
 
-        {/* =========================================================
-            SECTION 1: TULASI PLANT IN SAND WITH LEFT TEXT OVERLAY
-            (Expansive hero banner filling the screen gracefully)
-        ========================================================= */}
+        {/* SECTION 1: HERO BANNER */}
         <section className="relative px-3 sm:px-6 md:px-10 lg:px-12">
           <div className="mx-auto max-w-[1440px]">
-            {/* Arched Frame with Asymmetrical Curve & Shadow */}
             <motion.div
               initial={{ opacity: 0, scale: 0.98, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
               className="relative mx-auto overflow-hidden rounded-tl-[100px] sm:rounded-tl-[180px] md:rounded-tl-[280px] lg:rounded-tl-[340px] rounded-tr-[30px] sm:rounded-tr-[54px] md:rounded-tr-[80px] rounded-b-[28px] sm:rounded-b-[44px] bg-[#f8f6f0] shadow-[0_24px_70px_rgba(16,44,28,0.09)]"
             >
-              {/* Plant emerging from sand on the right side - large immersive height */}
               <img
                 src="/photos/tulasi-plant-sand.jpg"
                 alt="Tulasi Plant Sprouting from Sand"
                 className="h-[460px] sm:h-[560px] md:h-[660px] lg:h-[720px] w-full object-cover object-[75%_center] sm:object-right md:object-center"
               />
 
-              {/* Soft ambient tint on the left side to guarantee crisp text legibility without obscuring the sand */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#edd9ba]/90 via-[#edd9ba]/40 to-transparent sm:w-3/5 pointer-events-none" />
-
-              {/* Subtle Bottom Fade Gradient into White Page Background */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#edd9ba]/90 via-[#edd9ba]/45 to-transparent sm:w-3/5 pointer-events-none" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-white/70 via-white/20 to-transparent" />
 
-              {/* Overlay of Words on the Left Side */}
               <div className="absolute inset-y-0 left-0 z-10 flex flex-col justify-center px-7 sm:px-12 md:px-16 lg:px-20 max-w-md sm:max-w-xl md:max-w-2xl">
                 <motion.div
                   initial={{ opacity: 0, x: -28 }}
@@ -143,7 +149,7 @@ const AboutPage = () => {
                 >
                   <span className="inline-flex items-center gap-2 rounded-full bg-[#102c1c]/10 border border-[#102c1c]/15 backdrop-blur-md px-3.5 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.28em] text-[#102c1c] mb-4 sm:mb-5">
                     <span className="h-2 w-2 rounded-full bg-[#1d6b3e]" />
-                    Rooted In Nature
+                    Rooted In Kanyakumari
                   </span>
 
                   <h1 className="font-display text-[clamp(2.6rem,6.5vw,5.5rem)] font-light leading-[0.93] tracking-[0.03em] text-[#102c1c]">
@@ -151,7 +157,7 @@ const AboutPage = () => {
                   </h1>
 
                   <p className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed text-[#203126] font-medium max-w-md sm:max-w-lg">
-                    Like the sacred Tulasi taking root in pure soil, every community we develop is grounded in enduring strength, thoughtful planning, and lasting harmony.
+                    31 years of real estate experience across land, DTCP-approved layouts, and finished homes — built on honest dealing and promises delivered.
                   </p>
                 </motion.div>
               </div>
@@ -159,24 +165,19 @@ const AboutPage = () => {
           </div>
         </section>
 
-        {/* =========================================================
-            SECTION 2: "Who we are?" & DETAILED PILLARS
-            (Matches Screenshot 1 & 2 content and typography)
-        ========================================================= */}
-        <section className="pt-12 sm:pt-16 md:pt-20 pb-20 md:pb-28 px-4 sm:px-6 md:px-10 lg:px-14">
+        {/* SECTION 2: WHO WE ARE & LEADERSHIP */}
+        <section className="pt-12 sm:pt-16 md:pt-20 pb-16 md:pb-24 px-4 sm:px-6 md:px-10 lg:px-14">
           <div className="mx-auto max-w-6xl">
-            {/* Section Heading */}
-            <motion.h3
+            <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="font-display text-[clamp(2.8rem,7vw,5.6rem)] font-light tracking-tight text-[#102c1c] leading-[1.05]"
+              className="font-display text-[clamp(2.8rem,7vw,5.4rem)] font-light tracking-tight text-[#102c1c] leading-[1.05]"
             >
-              Who <span className="font-bold text-[#102c1c]">we</span> are?
-            </motion.h3>
+              Who <span className="font-bold text-[#102c1c]">we</span> are
+            </motion.h2>
 
-            {/* Intro Lead Text */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -186,13 +187,13 @@ const AboutPage = () => {
             >
               <p>
                 <strong className="font-bold text-[#102c1c]">
-                  Born in Tamil Nadu, built with a lasting vision.
+                  Rooted in Kanyakumari, expanding to Chennai.
                 </strong>{' '}
-                Tulasi Foundation has grown from its civil engineering and infrastructure roots into a distinguished Real Estate & Development company serving customers across Tamil Nadu, India, and overseas.
+                Tulasi Foundation brings {companyData.experienceYears} years of real estate experience to every project. From DTCP-approved plots to finished villas, our own teams handle every stage.
               </p>
             </motion.div>
 
-            {/* Bullet Points with Diamond Indicator (Screenshots 1 & 2) */}
+            {/* Core Pillars */}
             <div className="mt-10 sm:mt-12 space-y-7 sm:space-y-8">
               {CORE_PILLARS.map((pillar, index) => (
                 <motion.div
@@ -200,10 +201,9 @@ const AboutPage = () => {
                   initial={{ opacity: 0, x: -16 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.12 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
                   className="flex items-start gap-3.5 sm:gap-4.5"
                 >
-                  {/* Diamond Icon Indicator matching reference */}
                   <span className="mt-1.5 flex h-3.5 w-3.5 sm:h-4 sm:w-4 flex-shrink-0 items-center justify-center text-[#1d6b3e]">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="h-full w-full">
                       <polygon points="12 2 22 12 12 22 2 12" />
@@ -219,49 +219,61 @@ const AboutPage = () => {
                 </motion.div>
               ))}
             </div>
-          </div>
-        </section>
 
-        {/* =========================================================
-            SECTION 3: KEY METRICS / STATISTICS STRIP
-            (Direct replica of Screenshot 2 horizontal counter bar)
-        ========================================================= */}
-        <section className="border-y border-black/10 bg-[#faf8f4] py-12 sm:py-16 px-4 sm:px-6 md:px-10 lg:px-14">
-          <div className="mx-auto max-w-6xl">
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-y-8 divide-y md:divide-y-0 md:divide-x divide-black/10">
-              {STATS.map((stat, index) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className={`flex flex-col items-center justify-center text-center px-4 pt-4 md:pt-0 ${
-                    index === 4 ? 'col-span-2 md:col-span-1' : ''
-                  }`}
-                >
-                  <span className="font-display text-3xl sm:text-4xl lg:text-[2.6rem] font-medium tracking-tight text-[#102c1c]">
-                    {stat.value}
-                  </span>
-                  <span className="mt-2 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#55635a]">
-                    {stat.label}
-                  </span>
-                </motion.div>
-              ))}
+            {/* Leadership Cards */}
+            <div className="mt-14 grid gap-6 md:grid-cols-2">
+              <div className="rounded-2xl border border-[#102c1c]/10 bg-[#F7F4ED] p-6 sm:p-8">
+                <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#257318]">
+                  <User size={15} />
+                  Leadership · Nagercoil
+                </div>
+                <h3 className="font-display mt-3 text-2xl font-medium text-[#102c1c]">
+                  {companyData.leadership.managingDirector.name}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-[#5c6860]">
+                  {companyData.leadership.managingDirector.designation}
+                </p>
+                <p className="mt-3 flex items-center gap-2 text-xs text-[#5c6860]">
+                  <MapPin size={14} className="text-[#257318]" />
+                  <span>Kanyakumari District, Southern Tamil Nadu</span>
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-[#102c1c]/10 bg-[#F7F4ED] p-6 sm:p-8">
+                <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#257318]">
+                  <User size={15} />
+                  Leadership · Chennai
+                </div>
+                <h3 className="font-display mt-3 text-2xl font-medium text-[#102c1c]">
+                  {companyData.leadership.projectDirector.name}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-[#5c6860]">
+                  {companyData.leadership.projectDirector.designation}
+                </p>
+                <p className="mt-3 flex items-center gap-2 text-xs text-[#5c6860]">
+                  <MapPin size={14} className="text-[#257318]" />
+                  <span>Anna Nagar East, Chennai</span>
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* =========================================================
-            SECTION 4: INTERACTIVE MILESTONE TIMELINE
-            (Direct replica of Screenshot 3 dark luxury journey)
-        ========================================================= */}
+        {/* SECTION 3: TRACK RECORD */}
+        <section className="border-y border-black/10 bg-[#faf8f4] py-14 sm:py-16 px-4 sm:px-6 md:px-10 lg:px-14">
+          <div className="mx-auto max-w-[1400px]">
+            <TrackRecordSection />
+          </div>
+        </section>
+
+        {/* SECTION 4: INTERACTIVE MILESTONE TIMELINE */}
         <CompanyTimeline />
 
-        {/* =========================================================
-            SECTION 5: WHAT WE DEVELOP (PLOTS, VILLAS, COMMUNITIES)
-        ========================================================= */}
-        <section className="py-24 sm:py-32 px-4 sm:px-6 md:px-10 lg:px-14 bg-[#faf8f4]">
+        {/* SECTION 5: IN-HOUSE CAPABILITIES */}
+        <InHouseCapabilitiesSection />
+
+        {/* SECTION 6: WHAT WE BUILD */}
+        <section className="py-20 sm:py-24 px-4 sm:px-6 md:px-10 lg:px-14 bg-white">
           <div className="mx-auto max-w-6xl">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -271,10 +283,10 @@ const AboutPage = () => {
               className="mb-14 max-w-2xl"
             >
               <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#1d6b3e]">
-                PORTFOLIO DISCIPLINES
+                WHAT WE BUILD
               </p>
               <h2 className="font-display mt-3 text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-[#102c1c]">
-                Three residential formats built to endure.
+                From approved land to a finished home.
               </h2>
             </motion.div>
 
@@ -286,7 +298,7 @@ const AboutPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: idx * 0.12 }}
-                  className="flex flex-col justify-between rounded-[24px] border border-black/8 bg-white p-8 transition-all duration-300 hover:border-[#1d6b3e]/40 hover:shadow-xl hover:-translate-y-1"
+                  className="flex flex-col justify-between rounded-[24px] border border-black/8 bg-[#faf8f4] p-8 transition-all duration-300 hover:border-[#1d6b3e]/40 hover:shadow-xl hover:-translate-y-1"
                 >
                   <div>
                     <span className="text-xs font-semibold tracking-[0.2em] text-[#1d6b3e]">
@@ -317,41 +329,39 @@ const AboutPage = () => {
           </div>
         </section>
 
-        {/* =========================================================
-            SECTION 6: CALL TO ACTION (EXPLORE OR BOOK VISIT)
-        ========================================================= */}
-        <section className="py-20 sm:py-28 px-4 sm:px-6 md:px-10 lg:px-14 bg-white">
+        {/* SECTION 7: CALL TO ACTION */}
+        <section className="py-16 sm:py-24 px-4 sm:px-6 md:px-10 lg:px-14 bg-[#faf8f4]">
           <div className="mx-auto max-w-5xl">
             <motion.div
               initial={{ opacity: 0, scale: 0.98 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="rounded-[32px] bg-[#102c1c] px-8 py-16 text-center text-white sm:px-14 sm:py-20 shadow-[0_24px_70px_rgba(16,44,28,0.2)]"
+              className="rounded-[32px] bg-[#102c1c] px-8 py-14 text-center text-white sm:px-14 sm:py-18 shadow-[0_24px_70px_rgba(16,44,28,0.2)]"
             >
-              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.28em] text-[#86efac]">
+              <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.28em] text-[#D6B563]">
                 NEXT STEPS
               </span>
               <h2 className="font-display mt-4 text-3xl sm:text-4xl md:text-5xl font-light leading-tight">
-                Ready to find the place that fits your future?
+                Looking to buy a property or partner on your land?
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-white/80">
-                Explore our ongoing and upcoming masterplanned communities across Tamil Nadu, or arrange a private site visit today.
+                Explore our AJRA Garden projects in Kanyakumari or speak with us about Joint Venture and Outright Purchase opportunities.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                 <Link
                   to="/projects"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#102c1c] transition-all hover:bg-[#86efac] hover:text-[#102c1c]"
+                  className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#102c1c] transition-all hover:bg-[#86efac]"
                 >
                   Explore Projects <ArrowUpRight size={15} />
                 </Link>
-                <a
-                  href="/#contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all hover:bg-white/10"
+                <Link
+                  to="/partnership"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#D6B563]/60 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#D6B563] transition-all hover:bg-[#D6B563] hover:text-[#102c1c]"
                 >
-                  Schedule a Site Visit
-                </a>
+                  Partner With Us
+                </Link>
               </div>
             </motion.div>
           </div>

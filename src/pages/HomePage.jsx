@@ -4,8 +4,11 @@ import Header from '../components/Header';
 import Hero from '../components/Hero';
 import AboutTeaserSection from '../components/AboutTeaserSection';
 import ServicesSection from '../components/ServicesSection';
-import TulasiStandardSection from '../components/TulasiStandardSection';
+import DevelopmentProcessSection from '../components/DevelopmentProcessSection';
+import InHouseCapabilitiesSection from '../components/InHouseCapabilitiesSection';
 import FeaturedProjectsSection from '../components/FeaturedProjectsSection';
+import RegionalExpansionSection from '../components/RegionalExpansionSection';
+import PartnershipTeaser from '../components/PartnershipTeaser';
 import ContactSection from '../components/ContactSection';
 import Footer from '../components/Footer';
 import Preloader from '../components/Preloader';
@@ -22,7 +25,7 @@ const HomePage = () => {
   });
 
   useEffect(() => {
-    document.title = 'Tulasi Foundation';
+    document.title = 'Tulasi Foundation — A Landmark of Developments';
   }, []);
 
   const finishIntro = useCallback(() => {
@@ -47,19 +50,28 @@ const HomePage = () => {
           {/* 1. Hero Video */}
           <Hero playVideo={!showIntro} />
 
-          {/* 2. Small About Teaser */}
+          {/* 2. About Teaser & Track Record */}
           <AboutTeaserSection />
 
           {/* 3. What We Offer (Plots, Villas, Apartments) */}
           <ServicesSection />
 
-          {/* 4. The Tulasi Standard (Trust & Credibility) */}
-          <TulasiStandardSection />
+          {/* 4. Development Process (Approvals First. Quality Construction Next.) */}
+          <DevelopmentProcessSection />
 
-          {/* 5. Featured Projects Teaser */}
+          {/* 5. In-House Capabilities (Design to Delivery, Under One Roof) */}
+          <InHouseCapabilitiesSection />
+
+          {/* 6. Featured Projects Teaser */}
           <FeaturedProjectsSection />
 
-          {/* 5. Contact / Enquire */}
+          {/* 7. Regional Expansion (From Kanyakumari to Chennai) */}
+          <RegionalExpansionSection />
+
+          {/* 8. Landowner Partnership Teaser */}
+          <PartnershipTeaser />
+
+          {/* 9. Contact / Enquire */}
           <ContactSection />
         </main>
 

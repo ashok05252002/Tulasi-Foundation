@@ -9,8 +9,6 @@ const ProjectCard = ({ project, index = 0 }) => {
   const [videoReady, setVideoReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
 
-  // Project 04 intentionally has NO previewVideo field.
-  // When previewVideo is absent or fails, no video element is rendered.
   const hasPreviewVideo = Boolean(project.previewVideo) && !videoFailed;
 
   useEffect(() => {
@@ -18,16 +16,12 @@ const ProjectCard = ({ project, index = 0 }) => {
     if (!video || !hasPreviewVideo) return undefined;
 
     if (hovered) {
-      // Start video from the beginning on desktop hover
       video.currentTime = 0;
       const playPromise = video.play();
       if (playPromise?.catch) {
-        playPromise.catch(() => {
-          // Gracefully fallback to cover image if browser blocks autoplay
-        });
+        playPromise.catch(() => {});
       }
     } else {
-      // Pause and reset playback time to 0 when mouse leaves
       video.pause();
       video.currentTime = 0;
     }
@@ -53,7 +47,6 @@ const ProjectCard = ({ project, index = 0 }) => {
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
-        {/* Large Image / Video Media Area */}
         <div className="relative aspect-[16/10] sm:aspect-[16/11] overflow-hidden bg-[#102c1c]">
           <img
             src={project.coverImage}
@@ -62,7 +55,6 @@ const ProjectCard = ({ project, index = 0 }) => {
             className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
           />
 
-          {/* Video element only rendered for projects with valid previewVideo (Projects 01, 02, 03) */}
           {hasPreviewVideo && (
             <video
               ref={videoRef}
@@ -80,10 +72,8 @@ const ProjectCard = ({ project, index = 0 }) => {
             />
           )}
 
-          {/* Subtle gradient overlay for legibility */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/20" />
 
-          {/* Status Badges: ONGOING / UPCOMING / COMPLETED (plus optional Featured badge) */}
           <div className="absolute left-4 top-4 right-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="rounded-full bg-[#fffdf8]/95 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-[#102c1c] shadow-sm backdrop-blur-md">
@@ -100,7 +90,6 @@ const ProjectCard = ({ project, index = 0 }) => {
             </span>
           </div>
 
-          {/* Desktop Hover Indicator for Video Projects */}
           {hasPreviewVideo && (
             <span className="absolute bottom-4 left-4 hidden items-center gap-2 rounded-full border border-white/25 bg-black/40 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md transition-opacity duration-300 md:flex">
               <Play size={10} fill="currentColor" />
@@ -109,7 +98,6 @@ const ProjectCard = ({ project, index = 0 }) => {
           )}
         </div>
 
-        {/* Card Content & Details */}
         <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
           <div>
             <div className="mb-2 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#1d6b3e]">
@@ -127,7 +115,6 @@ const ProjectCard = ({ project, index = 0 }) => {
             </p>
           </div>
 
-          {/* View Project CTA */}
           <div className="mt-6 flex items-center justify-between border-t border-[#102c1c]/10 pt-4">
             <span className="text-sm font-semibold text-[#102c1c] group-hover:text-[#1d6b3e] transition-colors">
               Explore Project

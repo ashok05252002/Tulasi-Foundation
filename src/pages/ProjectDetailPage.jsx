@@ -17,13 +17,13 @@ import { motion } from 'framer-motion';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import ConceptVillaSection from '../components/ConceptVillaSection';
-import { mockProjects } from '../data/mockProjects';
+import { findProjectById } from '../data/mockProjects';
 import { contactConfig, getWhatsAppUrl, formatProjectInquiryMessage } from '../config/contact';
 
 const ProjectDetailPage = () => {
   const { projectId } = useParams();
 
-  const project = mockProjects.find((item) => item.id === projectId);
+  const project = findProjectById(projectId);
 
   useEffect(() => {
     if (project?.name) {

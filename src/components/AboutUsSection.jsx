@@ -39,10 +39,10 @@ const AboutUsSection = () => {
             {/* Company Statistics */}
             <div className="grid grid-cols-2 gap-px overflow-hidden rounded-[28px] bg-[#102c1c]/10 sm:grid-cols-4">
               {[
-                { value: '12+', label: 'Landmark Projects', note: 'Established presence' },
-                { value: '1200+', label: 'Villa Plots', note: 'Plotted developments' },
-                { value: '1000+', label: 'Happy Customers', note: 'Resident community' },
-                { value: '50 Lakhs+', label: 'Sq.Ft Delivered', note: 'Quality spaces built' },
+                { value: '31 yrs', label: 'Real Estate Experience', note: 'Across land, layouts & homes' },
+                { value: '5', label: 'AJRA Garden Projects', note: 'Completed in Kanyakumari' },
+                { value: '50+', label: 'Villas Built', note: 'Design to handover' },
+                { value: '10,23,600', label: 'Sq. Ft. Sold', note: 'Proven delivery record' },
               ].map((stat) => (
                 <div key={stat.label} className="bg-[#fffdf8] p-6 md:p-7">
                   <span className="font-display text-4xl font-light text-[#1d6b3e] md:text-5xl">{stat.value}</span>

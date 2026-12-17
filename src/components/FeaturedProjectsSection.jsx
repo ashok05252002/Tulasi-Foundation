@@ -5,7 +5,6 @@ import { mockProjects } from '../data/mockProjects';
 import ProjectCard from './ProjectCard';
 
 const FeaturedProjectsSection = () => {
-  // Show maximum 2 projects on the homepage teaser
   const featured = mockProjects.slice(0, 2);
 
   return (
@@ -14,7 +13,6 @@ const FeaturedProjectsSection = () => {
       className="scroll-mt-28 md:scroll-mt-32 bg-[#f7f4ed] px-6 py-20 md:px-10 md:py-28 lg:px-14"
     >
       <div className="mx-auto max-w-[1500px]">
-        {/* Teaser Header */}
         <div className="mb-12 flex flex-col justify-between gap-6 border-b border-[#102c1c]/15 pb-8 sm:flex-row sm:items-end">
           <div>
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#1d6b3e]">
@@ -25,18 +23,16 @@ const FeaturedProjectsSection = () => {
             </h2>
           </div>
           <p className="max-w-md text-sm leading-6 text-[#5c6860]">
-            Explore highlights from our residential portfolio, then view our complete catalogue of ongoing and upcoming projects.
+            Explore highlights from our residential portfolio, then view our complete catalogue of ongoing and completed projects.
           </p>
         </div>
 
-        {/* 2 Featured Projects Grid (No status tabs on homepage) */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10">
           {featured.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
 
-        {/* View All Projects Button */}
         <div className="mt-14 flex justify-center">
           <Link
             to="/projects"
