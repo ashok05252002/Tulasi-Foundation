@@ -39,9 +39,11 @@ video {
   display: block;
 }
 
-.font-display {
-  font-family: 'Manrope', sans-serif;
-  letter-spacing: -0.045em;
+@layer components {
+  .font-display {
+    font-family: 'Manrope', sans-serif;
+    letter-spacing: -0.045em;
+  }
 }
 
 .font-editorial {
