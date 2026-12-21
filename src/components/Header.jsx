@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -8,23 +8,42 @@ const Header = () => {
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [contactActive, setContactActive] = useState(
+    () => location.pathname === '/' && location.hash === '#contact'
+  );
+  const contactClickAtRef = useRef(0);
   const onHome = location.pathname === '/';
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+      if (
+        location.pathname === '/' &&
+        window.scrollY < 120 &&
+        Date.now() - contactClickAtRef.current > 1200
+      ) {
+        setContactActive(false);
+      }
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [location.pathname]);
 
-  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setContactActive(location.pathname === '/' && location.hash === '#contact');
+  }, [location.pathname, location.hash]);
 
   const solid = !onHome || scrolled;
   const text = solid ? 'text-[#102c1c]' : 'text-white';
+  const homeActive = onHome && !contactActive;
 
   const handleContactClick = (e) => {
     e.preventDefault();
     setOpen(false);
+    contactClickAtRef.current = Date.now();
+    setContactActive(true);
     if (onHome) {
       const element = document.querySelector('#contact');
       if (element) {
@@ -38,6 +57,7 @@ const Header = () => {
 
   const handleHomeClick = (e) => {
     setOpen(false);
+    setContactActive(false);
     if (onHome) {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -80,7 +100,7 @@ const Header = () => {
             to="/"
             onClick={handleHomeClick}
             className={`text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
-              onHome ? 'font-semibold underline underline-offset-8 decoration-[#1d6b3e]' : ''
+              homeActive ? 'font-semibold underline underline-offset-8 decoration-[#1d6b3e]' : ''
             }`}
           >
             Home
@@ -116,13 +136,15 @@ const Header = () => {
             Partner With Us
           </Link>
 
-          <a
-            href={onHome ? '#contact' : '/#contact'}
-            onClick={handleContactClick}
-            className={`text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text}`}
+          <Link
+            to="/contact"
+            onClick={() => setOpen(false)}
+            className={`text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
+              location.pathname === '/contact' ? 'font-semibold underline underline-offset-8 decoration-[#1d6b3e]' : ''
+            }`}
           >
             Contact Us
-          </a>
+          </Link>
         </div>
 
         {/* Action Controls & Mobile Toggle */}
@@ -178,7 +200,7 @@ const Header = () => {
                 to="/"
                 onClick={handleHomeClick}
                 className={`border-b border-black/10 py-4 text-2xl font-medium text-[#102c1c] flex items-center justify-between ${
-                  onHome ? 'font-bold text-[#1d6b3e]' : ''
+                  homeActive ? 'font-bold text-[#1d6b3e]' : ''
                 }`}
               >
                 <span>Home</span>
@@ -218,14 +240,16 @@ const Header = () => {
                 <ArrowUpRight size={20} className="opacity-40" />
               </Link>
 
-              <a
-                href={onHome ? '#contact' : '/#contact'}
-                onClick={handleContactClick}
-                className="border-b border-black/10 py-4 text-2xl font-medium text-[#102c1c] flex items-center justify-between"
+              <Link
+                to="/contact"
+                onClick={() => setOpen(false)}
+                className={`border-b border-black/10 py-4 text-2xl font-medium text-[#102c1c] flex items-center justify-between ${
+                  location.pathname === '/contact' ? 'font-bold text-[#1d6b3e] underline underline-offset-8 decoration-[#1d6b3e]' : ''
+                }`}
               >
                 <span>Contact Us</span>
                 <ArrowUpRight size={20} className="opacity-40" />
-              </a>
+              </Link>
 
               <a
                 href={onHome ? '#contact' : '/#contact'}

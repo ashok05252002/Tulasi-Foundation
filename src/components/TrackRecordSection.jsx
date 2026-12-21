@@ -4,7 +4,7 @@ import { companyData } from '../data/companyData';
 
 const StatNumber = ({ item }) => {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const inView = useInView(ref, { once: true, amount: 0.25 });
   const shouldReduceMotion = useReducedMotion();
   const [displayValue, setDisplayValue] = useState(
     shouldReduceMotion ? item.value : '0'
@@ -18,8 +18,9 @@ const StatNumber = ({ item }) => {
     }
 
     let frameId;
-    const duration = 1200;
+    const duration = 1250;
     let startTime = null;
+    const inlineSuffix = item.value.endsWith(item.suffix) ? item.suffix : '';
 
     const formatNumber = (num) => {
       if (item.numeric >= 100000) {
@@ -33,7 +34,7 @@ const StatNumber = ({ item }) => {
       const progress = Math.min((timestamp - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = Math.round(eased * item.numeric);
-      setDisplayValue(`${formatNumber(current)}${item.suffix}`);
+      setDisplayValue(`${formatNumber(current)}${inlineSuffix}`);
       if (progress < 1) {
         frameId = requestAnimationFrame(tick);
       } else {
@@ -47,86 +48,181 @@ const StatNumber = ({ item }) => {
     };
   }, [inView, item, shouldReduceMotion]);
 
-  return <span ref={ref}>{displayValue}</span>;
+  return (
+    <span ref={ref} className="tabular-nums">
+      {displayValue}
+    </span>
+  );
 };
 
 const TrackRecordSection = ({ dark = false, showTurnover = companyData.showTurnover }) => {
-  const items = showTurnover
-    ? [
-        ...companyData.trackRecord,
-        {
-          value: companyData.approximateTurnover,
-          numeric: 350,
-          suffix: ' cr',
-          label: 'Approximate Turnover',
-          detail: 'Sustained delivery across Kanyakumari district.',
-        },
-      ]
-    : companyData.trackRecord;
+  const shouldReduceMotion = useReducedMotion();
+
+  const [experienceStat, projectsStat, villasStat, sqftStat] = companyData.trackRecord;
+  const turnoverStat = showTurnover
+    ? {
+        value: companyData.approximateTurnover,
+        numeric: 350,
+        suffix: ' cr',
+        label: 'Approximate Turnover',
+        detail: 'Sustained delivery across Kanyakumari district.',
+      }
+    : null;
+
+  const hairline = dark ? 'border-white/15' : 'border-[#10291D]/12';
+  const mutedText = dark ? 'text-white/65' : 'text-[#5c6860]';
+  const accentText = dark ? 'text-[#D6B563]' : 'text-[#1d6b3e]';
+  const numberText = dark
+    ? 'text-[#F7F4ED] group-hover:text-[#D6B563]'
+    : 'text-[#10291D] group-hover:text-[#1d6b3e]';
+  const ruleAccent = dark ? 'bg-[#D6B563]' : 'bg-[#1d6b3e]';
+
+  const fadeUp = (delay = 0) =>
+    shouldReduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 14 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, amount: 0.2 },
+          transition: { duration: 0.65, delay, ease: [0.16, 1, 0.3, 1] },
+        };
 
   return (
     <div
-      className={`rounded-[28px] border p-6 sm:p-8 lg:p-10 ${
-        dark
-          ? 'border-white/10 bg-[#10291D] text-white'
-          : 'border-[#102c1c]/10 bg-white text-[#102c1c]'
+      className={`border-y px-6 py-10 sm:px-10 sm:py-12 lg:px-12 lg:py-14 ${hairline} ${
+        dark ? 'bg-[#10291D] text-[#F7F4ED]' : 'bg-[#fbf9f4] text-[#10291D]'
       }`}
     >
-      <div className="mb-8 flex flex-col justify-between gap-4 border-b pb-6 sm:flex-row sm:items-end border-current/10">
+      {/* Editorial Section Header */}
+      <div
+        className={`flex flex-col justify-between gap-5 border-b pb-8 sm:pb-10 lg:flex-row lg:items-end ${hairline}`}
+      >
         <div>
           <p
-            className={`text-[11px] font-semibold uppercase tracking-[0.26em] ${
-              dark ? 'text-[#D6B563]' : 'text-[#257318]'
-            }`}
+            className={`text-[11px] font-semibold uppercase tracking-[0.28em] ${accentText}`}
           >
-            Our Track Record
+            OUR TRACK RECORD
           </p>
-          <h3 className="font-display mt-2 text-2xl font-light tracking-tight sm:text-3xl">
+          <h3 className="font-editorial mt-2.5 text-[clamp(1.85rem,3.4vw,2.85rem)] font-normal leading-[1.08] tracking-[-0.02em]">
             Proven delivery in Kanyakumari
           </h3>
         </div>
-        <p className={`max-w-md text-xs sm:text-sm ${dark ? 'text-white/70' : 'text-[#5c6860]'}`}>
+
+        <p className={`max-w-md text-sm leading-6 ${mutedText}`}>
           Consistent execution across residential layouts and custom villas, handled by our own teams.
         </p>
       </div>
 
-      <div
-        className={`grid grid-cols-1 gap-6 sm:grid-cols-2 ${
-          items.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-5'
-        }`}
-      >
-        {items.map((stat, index) => (
-          <motion.div
-            key={stat.label}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: index * 0.08 }}
-            className={`rounded-2xl border p-5 ${
-              dark
-                ? 'border-white/10 bg-white/[0.04]'
-                : 'border-[#102c1c]/10 bg-[#F7F4ED]/65'
+      {/* Asymmetrical Editorial Statistics Composition */}
+      <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.45fr]">
+        {/* Primary Anchor Figure: 31 */}
+        <motion.div
+          {...fadeUp(0)}
+          className={`group flex flex-col justify-between border-b py-8 lg:border-b-0 lg:border-r lg:py-10 lg:pr-12 xl:pr-16 ${hairline}`}
+        >
+          <div>
+            <div
+              className={`font-display text-[clamp(4rem,7vw,6.25rem)] font-light leading-[0.9] tracking-[-0.05em] transition-colors duration-300 ${numberText}`}
+            >
+              <StatNumber item={experienceStat} />
+            </div>
+
+            <div
+              className={`mt-5 h-px w-8 transition-all duration-300 group-hover:w-14 ${ruleAccent}`}
+            />
+
+            <p
+              className={`mt-4 text-xs font-semibold uppercase tracking-[0.2em] ${accentText}`}
+            >
+              {experienceStat.label}
+            </p>
+          </div>
+
+          <p className={`mt-4 max-w-xs text-sm leading-6 ${mutedText}`}>
+            {experienceStat.detail}
+          </p>
+        </motion.div>
+
+        {/* Supporting Figures Grid: 5, 50+ above 10,23,600 */}
+        <div className="flex flex-col">
+          {/* Upper Row: 5 & 50+ */}
+          <div className={`grid grid-cols-1 border-b sm:grid-cols-2 ${hairline}`}>
+            {[projectsStat, villasStat].map((stat, idx) => (
+              <motion.div
+                key={stat.label}
+                {...fadeUp(0.08 * (idx + 1))}
+                className={`group py-8 lg:py-9 ${
+                  idx === 0
+                    ? `border-b sm:border-b-0 sm:pr-8 lg:pl-12 lg:pr-10 ${hairline}`
+                    : `sm:border-l sm:pl-8 lg:pl-10 ${hairline}`
+                }`}
+              >
+                <div
+                  className={`font-display text-[clamp(2.65rem,4.2vw,3.75rem)] font-light leading-[0.95] tracking-[-0.04em] transition-colors duration-300 ${numberText}`}
+                >
+                  <StatNumber item={stat} />
+                </div>
+
+                <div
+                  className={`mt-4 h-px w-6 transition-all duration-300 group-hover:w-12 ${ruleAccent}`}
+                />
+
+                <p
+                  className={`mt-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] ${accentText}`}
+                >
+                  {stat.label}
+                </p>
+
+                <p className={`mt-2.5 max-w-xs text-xs leading-5 sm:text-sm sm:leading-6 ${mutedText}`}>
+                  {stat.detail}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Lower Row: 10,23,600 (plus optional turnover if enabled) */}
+          <div
+            className={`grid grid-cols-1 ${
+              turnoverStat ? 'sm:grid-cols-2' : ''
             }`}
           >
-            <div
-              className={`font-display text-3xl font-medium tracking-tight sm:text-4xl ${
-                dark ? 'text-[#D6B563]' : 'text-[#10291D]'
-              }`}
-            >
-              <StatNumber item={stat} />
-            </div>
-            <div
-              className={`mt-2 text-xs font-semibold uppercase tracking-[0.14em] ${
-                dark ? 'text-white/90' : 'text-[#257318]'
-              }`}
-            >
-              {stat.label}
-            </div>
-            <p className={`mt-2 text-xs leading-5 ${dark ? 'text-white/65' : 'text-[#5c6860]'}`}>
-              {stat.detail}
-            </p>
-          </motion.div>
-        ))}
+            {[sqftStat, ...(turnoverStat ? [turnoverStat] : [])].map((stat, idx) => (
+              <motion.div
+                key={stat.label}
+                {...fadeUp(0.24 + idx * 0.08)}
+                className={`group pt-8 pb-2 lg:py-9 ${
+                  idx === 0
+                    ? 'lg:pl-12'
+                    : `mt-8 border-t pt-8 sm:mt-0 sm:border-l sm:border-t-0 sm:pl-8 lg:pl-10 ${hairline}`
+                }`}
+              >
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+                  <div>
+                    <div
+                      className={`font-display text-[clamp(2.65rem,4.6vw,4.15rem)] font-light leading-[0.95] tracking-[-0.04em] transition-colors duration-300 ${numberText}`}
+                    >
+                      <StatNumber item={stat} />
+                    </div>
+
+                    <div
+                      className={`mt-4 h-px w-8 transition-all duration-300 group-hover:w-14 ${ruleAccent}`}
+                    />
+
+                    <p
+                      className={`mt-3.5 text-[11px] font-semibold uppercase tracking-[0.2em] ${accentText}`}
+                    >
+                      {stat.label}
+                    </p>
+                  </div>
+
+                  <p className={`max-w-xs text-xs leading-5 sm:pb-0.5 sm:text-sm sm:leading-6 ${mutedText}`}>
+                    {stat.detail}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

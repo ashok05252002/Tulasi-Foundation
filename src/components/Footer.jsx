@@ -37,9 +37,9 @@ const Footer = () => (
               <Link className="block hover:text-[#1d6b3e] transition-colors" to="/partnership">
                 Partner With Us
               </Link>
-              <a className="block hover:text-[#1d6b3e] transition-colors" href="/#contact">
+              <Link className="block hover:text-[#1d6b3e] transition-colors" to="/contact">
                 Contact Us
-              </a>
+              </Link>
             </div>
           </div>
 
