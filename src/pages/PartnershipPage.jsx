@@ -21,6 +21,7 @@ import { partnershipModels, whyPartnerReasons } from '../data/partnershipData';
 
 const STEP_NUMBERS = ['01', '02', '03'];
 
+<<<<<<< HEAD
 const HANDSHAKE_PATHS = [
   'm11 17 2 2a1 1 0 1 0 3-3',
   'm14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4',
@@ -65,10 +66,13 @@ const AnimatedHandshakeIcon = ({ reduceMotion }) => {
   );
 };
 
+=======
+>>>>>>> 7e7fd09 (Improve Joint Venture and Outright Purchase UI in PartnershipPage)
 const MODEL_UI_CONFIG = {
   'joint-venture': {
     headerIcon: Handshake,
     stageIcons: [MapPin, Building2, PieChart],
+<<<<<<< HEAD
     cardSurfaces: [
       'border-[#10291D]/12 bg-[#FAF8F2] text-[#10291D] hover:border-[#1F5B3B]/45 hover:shadow-[0_14px_32px_rgba(16,41,29,0.06)]',
       'border-[#0F2A1E] bg-[#0F2A1E] text-[#FAF8F2] hover:border-[#2C7A52]/70 hover:shadow-[0_16px_38px_rgba(15,42,30,0.22)]',
@@ -86,6 +90,25 @@ const MODEL_UI_CONFIG = {
     ],
     labelTones: ['text-[#1F5B3B]', 'text-[#D6B563]', 'text-[#1F5B3B]'],
     detailTones: ['text-[#4E5D53]', 'text-[#FAF8F2]/80', 'text-[#4A5A50]'],
+=======
+    stepBadges: [
+      'border-[#10291D]/15 bg-[#FAF7F0] text-[#10291D]',
+      'border-[#10291D] bg-[#10291D] text-[#E5C675]',
+      'border-[#1d6b3e]/25 bg-[#EBF2E7] text-[#10291D]',
+    ],
+    cardSurfaces: [
+      'border-[#10291D]/12 bg-[#FAF7F0] text-[#10291D] hover:border-[#1d6b3e]/35 hover:shadow-[0_12px_30px_rgba(16,41,29,0.06)]',
+      'border-[#10291D] bg-[#10291D] text-white hover:border-[#D6B563]/45 hover:shadow-[0_14px_34px_rgba(16,41,29,0.18)]',
+      'border-[#1d6b3e]/20 bg-[#EBF2E7] text-[#10291D] hover:border-[#1d6b3e]/40 hover:shadow-[0_12px_30px_rgba(16,41,29,0.07)]',
+    ],
+    iconBoxes: [
+      'border-[#1d6b3e]/15 bg-[#E5EFE0] text-[#1d6b3e] group-hover:border-[#1d6b3e]/35',
+      'border-white/15 bg-white/10 text-[#E5C675] group-hover:border-[#D6B563]/50',
+      'border-[#10291D]/15 bg-[#10291D] text-[#E5C675]',
+    ],
+    labelTones: ['text-[#1d6b3e]', 'text-[#D6B563]', 'text-[#1d6b3e]'],
+    detailTones: ['text-[#526057]', 'text-white/80', 'text-[#526057]'],
+>>>>>>> 7e7fd09 (Improve Joint Venture and Outright Purchase UI in PartnershipPage)
     mobileStepTones: ['text-[#10291D]/45', 'text-[#D6B563]', 'text-[#10291D]/45'],
   },
   'outright-purchase': {
@@ -188,11 +211,14 @@ const PartnershipPage = () => {
             {partnershipModels.map((model) => {
               const ui = MODEL_UI_CONFIG[model.id] || MODEL_UI_CONFIG['joint-venture'];
               const Icon = ui.headerIcon;
+<<<<<<< HEAD
               const isJointVenture = model.id === 'joint-venture';
               const bottomPanels = [
                 { key: 'bestFor', label: 'Best for:', text: model.bestFor, PanelIcon: CheckCircle2 },
                 { key: 'benefit', label: 'Benefit:', text: model.benefit, PanelIcon: ShieldCheck },
               ];
+=======
+>>>>>>> 7e7fd09 (Improve Joint Venture and Outright Purchase UI in PartnershipPage)
 
               return (
                 <motion.div
@@ -201,6 +227,7 @@ const PartnershipPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+<<<<<<< HEAD
                   className={`overflow-x-clip border border-[#10291D]/10 bg-white p-7 sm:p-10 lg:p-12 ${
                     isJointVenture
                       ? 'rounded-[24px] shadow-[0_12px_36px_rgba(16,41,29,0.04)]'
@@ -234,10 +261,24 @@ const PartnershipPage = () => {
                           ) : (
                             <Icon size={21} strokeWidth={1.65} />
                           )}
+=======
+                  className="rounded-[28px] border border-[#10291D]/10 bg-white p-7 sm:p-10 lg:p-12 shadow-[0_14px_42px_rgba(16,41,29,0.045)]"
+                >
+                  {/* Header */}
+                  <div className="flex flex-col justify-between gap-5 border-b border-[#10291D]/10 pb-7 md:flex-row md:items-end">
+                    <div>
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#1d6b3e]">
+                        {model.badge}
+                      </span>
+                      <h2 className="font-display mt-2.5 flex items-center gap-3.5 text-3xl font-light tracking-[-0.03em] text-[#10291D] sm:text-4xl">
+                        <span className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-xl border border-[#1d6b3e]/15 bg-[#EAF2E5] text-[#1d6b3e]">
+                          <Icon size={21} strokeWidth={1.65} />
+>>>>>>> 7e7fd09 (Improve Joint Venture and Outright Purchase UI in PartnershipPage)
                         </span>
                         <span>{model.title}</span>
                       </h2>
                     </div>
+<<<<<<< HEAD
                     <p
                       className={`max-w-md text-sm md:text-base ${
                         isJointVenture
@@ -245,10 +286,14 @@ const PartnershipPage = () => {
                           : 'leading-6 text-[#5c6860]'
                       }`}
                     >
+=======
+                    <p className="max-w-md text-sm leading-6 text-[#5c6860] md:text-base">
+>>>>>>> 7e7fd09 (Improve Joint Venture and Outright Purchase UI in PartnershipPage)
                       {model.summary}
                     </p>
                   </div>
 
+<<<<<<< HEAD
                   {/* Desktop Connected Step Track (Outright Purchase) */}
                   {!isJointVenture && (
                     <div className="relative mt-8 mb-4 hidden grid-cols-3 gap-6 md:grid">
@@ -297,10 +342,32 @@ const PartnershipPage = () => {
                       </>
                     )}
 
+=======
+                  {/* Desktop Connected 01 · 02 · 03 Step Track */}
+                  <div className="relative mt-8 mb-4 hidden grid-cols-3 gap-6 md:grid">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-[16.666%] top-1/2 h-px -translate-y-1/2 bg-[#10291D]/15"
+                    />
+                    {STEP_NUMBERS.map((stepNum, sIdx) => (
+                      <div key={stepNum} className="relative z-10 flex justify-center">
+                        <span
+                          className={`inline-flex items-center justify-center rounded-full border px-3.5 py-1 text-[11px] font-semibold tracking-[0.22em] transition-colors duration-300 ${ui.stepBadges[sIdx]}`}
+                        >
+                          {stepNum}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Three-Column Partnership Cards */}
+                  <div className="mt-8 grid gap-5 md:mt-0 md:grid-cols-3 lg:gap-6">
+>>>>>>> 7e7fd09 (Improve Joint Venture and Outright Purchase UI in PartnershipPage)
                     {model.stages.map((stage, sIdx) => {
                       const StageIcon = ui.stageIcons[sIdx] || MapPin;
 
                       return (
+<<<<<<< HEAD
                         <React.Fragment key={stage.label}>
                           <motion.div
                             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
@@ -391,11 +458,56 @@ const PartnershipPage = () => {
                             />
                           )}
                         </React.Fragment>
+=======
+                        <motion.div
+                          key={stage.label}
+                          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true, amount: 0.2 }}
+                          transition={{
+                            duration: 0.5,
+                            delay: sIdx * 0.08,
+                            ease: [0.16, 1, 0.3, 1],
+                          }}
+                          className={`group flex flex-col justify-between rounded-2xl border p-6 transition-all duration-300 sm:p-7 ${ui.cardSurfaces[sIdx]}`}
+                        >
+                          <div>
+                            <div className="mb-6 flex items-center justify-between gap-3">
+                              <span
+                                className={`grid h-11 w-11 place-items-center rounded-xl border transition-colors duration-300 ${ui.iconBoxes[sIdx]}`}
+                              >
+                                <StageIcon size={20} strokeWidth={1.6} />
+                              </span>
+
+                              <span
+                                className={`text-[11px] font-semibold tracking-[0.22em] md:hidden ${ui.mobileStepTones[sIdx]}`}
+                              >
+                                {STEP_NUMBERS[sIdx]}
+                              </span>
+                            </div>
+
+                            <p
+                              className={`text-[11px] font-semibold uppercase tracking-[0.22em] ${ui.labelTones[sIdx]}`}
+                            >
+                              {stage.label}
+                            </p>
+
+                            <h3 className="font-display mt-2 text-2xl font-medium tracking-[-0.02em]">
+                              {stage.title}
+                            </h3>
+
+                            <p className={`mt-2.5 text-sm leading-6 ${ui.detailTones[sIdx]}`}>
+                              {stage.detail}
+                            </p>
+                          </div>
+                        </motion.div>
+>>>>>>> 7e7fd09 (Improve Joint Venture and Outright Purchase UI in PartnershipPage)
                       );
                     })}
                   </div>
 
                   {/* Two Bottom Information Panels */}
+<<<<<<< HEAD
                   <div className="mt-6 grid gap-4 md:grid-cols-2">
                     {bottomPanels.map(({ key, label, text, PanelIcon }, pIdx) => (
                       <motion.div
@@ -437,6 +549,35 @@ const PartnershipPage = () => {
                       </motion.div>
                     ))}
                   </div>
+=======
+                  <motion.div
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+                    className="mt-6 grid gap-4 md:grid-cols-2"
+                  >
+                    <div className="flex h-full items-start gap-3.5 rounded-2xl border border-[#1d6b3e]/12 bg-[#EFF5EC] p-5 text-sm leading-6 text-[#2f4236]">
+                      <span className="mt-0.5 grid h-8 w-8 flex-shrink-0 place-items-center rounded-xl border border-[#1d6b3e]/15 bg-white text-[#1d6b3e]">
+                        <CheckCircle2 size={16} strokeWidth={1.75} />
+                      </span>
+                      <span className="pt-0.5">
+                        <strong className="font-semibold text-[#10291D]">Best for:</strong>{' '}
+                        {model.bestFor}
+                      </span>
+                    </div>
+
+                    <div className="flex h-full items-start gap-3.5 rounded-2xl border border-[#1d6b3e]/12 bg-[#EFF5EC] p-5 text-sm leading-6 text-[#2f4236]">
+                      <span className="mt-0.5 grid h-8 w-8 flex-shrink-0 place-items-center rounded-xl border border-[#1d6b3e]/15 bg-white text-[#1d6b3e]">
+                        <ShieldCheck size={16} strokeWidth={1.75} />
+                      </span>
+                      <span className="pt-0.5">
+                        <strong className="font-semibold text-[#10291D]">Benefit:</strong>{' '}
+                        {model.benefit}
+                      </span>
+                    </div>
+                  </motion.div>
+>>>>>>> 7e7fd09 (Improve Joint Venture and Outright Purchase UI in PartnershipPage)
                 </motion.div>
               );
             })}
