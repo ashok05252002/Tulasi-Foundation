@@ -79,18 +79,18 @@ const Header = () => {
         <Link
           to="/"
           onClick={handleHomeClick}
-          className={`flex items-center gap-3 ${text} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-full`}
+          className={`flex min-w-0 items-center gap-2.5 sm:gap-3 ${text} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-full`}
         >
           <span
-            className={`grid h-9 w-9 place-items-center rounded-full ${
+            className={`grid h-8 w-8 flex-shrink-0 place-items-center rounded-full sm:h-9 sm:w-9 ${
               solid ? 'bg-[#eef2ec]' : 'bg-white'
             }`}
           >
-            <img src="/tulasi-logo-icon.png" alt="Tulasi Foundation" className="h-6 w-6 object-contain" />
+            <img src="/tulasi-logo-icon.png" alt="Tulasi Foundation" className="h-5 w-5 object-contain sm:h-6 sm:w-6" />
           </span>
           <span className="leading-none">
-            <span className="block text-[13px] font-semibold tracking-[0.22em]">TULASI</span>
-            <span className="mt-1 block text-[8px] tracking-[0.34em] opacity-70">FOUNDATION</span>
+            <span className="block text-[12px] font-semibold tracking-[0.2em] sm:text-[13px] sm:tracking-[0.22em]">TULASI</span>
+            <span className="mt-1 block text-[7.5px] tracking-[0.3em] opacity-70 sm:text-[8px] sm:tracking-[0.34em]">FOUNDATION</span>
           </span>
         </Link>
 
@@ -99,7 +99,7 @@ const Header = () => {
           <Link
             to="/"
             onClick={handleHomeClick}
-            className={`text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
+            className={`whitespace-nowrap text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
               homeActive ? 'font-semibold underline underline-offset-8 decoration-[#1d6b3e]' : ''
             }`}
           >
@@ -109,7 +109,7 @@ const Header = () => {
           <Link
             to="/about"
             onClick={() => setOpen(false)}
-            className={`text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
+            className={`whitespace-nowrap text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
               location.pathname === '/about' ? 'font-semibold underline underline-offset-8 decoration-[#1d6b3e]' : ''
             }`}
           >
@@ -119,7 +119,7 @@ const Header = () => {
           <Link
             to="/projects"
             onClick={() => setOpen(false)}
-            className={`text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
+            className={`whitespace-nowrap text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
               location.pathname === '/projects' ? 'font-semibold underline underline-offset-8 decoration-[#1d6b3e]' : ''
             }`}
           >
@@ -129,7 +129,7 @@ const Header = () => {
           <Link
             to="/partnership"
             onClick={() => setOpen(false)}
-            className={`text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
+            className={`whitespace-nowrap text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
               location.pathname === '/partnership' ? 'font-semibold underline underline-offset-8 decoration-[#D6B563]' : ''
             }`}
           >
@@ -139,7 +139,7 @@ const Header = () => {
           <Link
             to="/contact"
             onClick={() => setOpen(false)}
-            className={`text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
+            className={`whitespace-nowrap text-xs xl:text-sm font-medium transition-opacity hover:opacity-65 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] rounded-sm ${text} ${
               location.pathname === '/contact' ? 'font-semibold underline underline-offset-8 decoration-[#1d6b3e]' : ''
             }`}
           >
@@ -193,13 +193,13 @@ const Header = () => {
             initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            className="mx-auto mt-2 max-w-[1500px] rounded-[28px] bg-[#fffdf8] p-6 shadow-2xl lg:hidden"
+            className="mx-auto mt-2 max-h-[calc(100svh-5.5rem)] max-w-[1500px] overflow-y-auto rounded-[24px] bg-[#fffdf8] p-5 shadow-2xl sm:rounded-[28px] sm:p-6 lg:hidden"
           >
             <div className="flex flex-col">
               <Link
                 to="/"
                 onClick={handleHomeClick}
-                className={`border-b border-black/10 py-4 text-2xl font-medium text-[#102c1c] flex items-center justify-between ${
+                className={`border-b border-black/10 py-3.5 text-xl font-medium text-[#102c1c] flex items-center justify-between sm:py-4 sm:text-2xl ${
                   homeActive ? 'font-bold text-[#1d6b3e]' : ''
                 }`}
               >
@@ -210,7 +210,7 @@ const Header = () => {
               <Link
                 to="/about"
                 onClick={() => setOpen(false)}
-                className={`border-b border-black/10 py-4 text-2xl font-medium text-[#102c1c] flex items-center justify-between ${
+                className={`border-b border-black/10 py-3.5 text-xl font-medium text-[#102c1c] flex items-center justify-between sm:py-4 sm:text-2xl ${
                   location.pathname === '/about' ? 'font-bold text-[#1d6b3e]' : ''
                 }`}
               >
@@ -221,7 +221,7 @@ const Header = () => {
               <Link
                 to="/projects"
                 onClick={() => setOpen(false)}
-                className={`border-b border-black/10 py-4 text-2xl font-medium text-[#102c1c] flex items-center justify-between ${
+                className={`border-b border-black/10 py-3.5 text-xl font-medium text-[#102c1c] flex items-center justify-between sm:py-4 sm:text-2xl ${
                   location.pathname === '/projects' ? 'font-bold text-[#1d6b3e]' : ''
                 }`}
               >
@@ -232,7 +232,7 @@ const Header = () => {
               <Link
                 to="/partnership"
                 onClick={() => setOpen(false)}
-                className={`border-b border-black/10 py-4 text-2xl font-medium text-[#102c1c] flex items-center justify-between ${
+                className={`border-b border-black/10 py-3.5 text-xl font-medium text-[#102c1c] flex items-center justify-between sm:py-4 sm:text-2xl ${
                   location.pathname === '/partnership' ? 'font-bold text-[#1d6b3e]' : ''
                 }`}
               >
@@ -243,7 +243,7 @@ const Header = () => {
               <Link
                 to="/contact"
                 onClick={() => setOpen(false)}
-                className={`border-b border-black/10 py-4 text-2xl font-medium text-[#102c1c] flex items-center justify-between ${
+                className={`border-b border-black/10 py-3.5 text-xl font-medium text-[#102c1c] flex items-center justify-between sm:py-4 sm:text-2xl ${
                   location.pathname === '/contact' ? 'font-bold text-[#1d6b3e] underline underline-offset-8 decoration-[#1d6b3e]' : ''
                 }`}
               >
@@ -254,7 +254,7 @@ const Header = () => {
               <a
                 href={onHome ? '#contact' : '/#contact'}
                 onClick={handleContactClick}
-                className="mt-5 flex items-center justify-between rounded-full bg-[#1d6b3e] px-5 py-4 font-semibold text-white hover:bg-[#102c1c] transition-colors"
+                className="mt-5 flex items-center justify-between rounded-full bg-[#1d6b3e] px-5 py-3.5 text-sm font-semibold text-white hover:bg-[#102c1c] transition-colors sm:py-4 sm:text-base"
               >
                 <span>Schedule a site visit</span> <ArrowUpRight size={18} />
               </a>

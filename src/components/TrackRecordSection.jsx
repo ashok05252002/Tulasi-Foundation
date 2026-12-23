@@ -89,7 +89,7 @@ const TrackRecordSection = ({ dark = false, showTurnover = companyData.showTurno
 
   return (
     <div
-      className={`border-y px-6 py-10 sm:px-10 sm:py-12 lg:px-12 lg:py-14 ${hairline} ${
+      className={`border-y px-5 py-8 sm:px-10 sm:py-12 lg:px-12 lg:py-14 ${hairline} ${
         dark ? 'bg-[#10291D] text-[#F7F4ED]' : 'bg-[#fbf9f4] text-[#10291D]'
       }`}
     >

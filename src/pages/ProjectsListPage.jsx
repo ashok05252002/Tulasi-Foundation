@@ -87,7 +87,7 @@ const ProjectsListPage = () => {
         {/* =========================================================
             HERO SECTION: Tulasi Projects with photo & seamless fade
             ========================================================= */}
-        <section className="relative min-h-[75vh] overflow-hidden bg-[#102c1c] px-6 pb-20 pt-36 text-white md:min-h-[82vh] md:px-10 md:pb-28 md:pt-44 lg:px-14">
+        <section className="relative min-h-[65vh] overflow-hidden bg-[#102c1c] px-5 pb-16 pt-28 text-white sm:min-h-[75vh] sm:px-6 sm:pb-20 sm:pt-36 md:min-h-[82vh] md:px-10 md:pb-28 md:pt-44 lg:px-14">
           {/* Panoramic Hero Background Photo */}
           <motion.div
             initial={{ scale: 1.06, opacity: 0 }}
@@ -115,7 +115,7 @@ const ProjectsListPage = () => {
               className="max-w-5xl pb-6"
             >
               {/* Title with graceful fade animation & harmonized brand palette */}
-              <h1 className="font-display text-[clamp(4.5rem,11.5vw,11.5rem)] font-light leading-[0.84] tracking-[-0.065em] text-[#fffdf8]">
+              <h1 className="font-display text-[clamp(2.85rem,11vw,4.5rem)] font-light leading-[0.86] tracking-[-0.055em] text-[#fffdf8] sm:text-[clamp(4.5rem,11.5vw,11.5rem)] sm:leading-[0.84] sm:tracking-[-0.065em]">
                 Tulasi{' '}
                 <span className="bg-gradient-to-r from-[#c4e3ca] via-[#86efac] to-[#fde047] bg-clip-text text-transparent">
                   Projects.
@@ -145,7 +145,7 @@ const ProjectsListPage = () => {
               <div
                 role="tablist"
                 aria-label="Project stage filter"
-                className="flex items-center justify-center gap-1 sm:gap-4 md:gap-8 overflow-x-auto no-scrollbar"
+                className="flex items-center justify-start gap-2 overflow-x-auto no-scrollbar sm:justify-center sm:gap-4 md:gap-8"
               >
                 {TABS.map((tab) => {
                   const isActive = activeTab === tab.id;

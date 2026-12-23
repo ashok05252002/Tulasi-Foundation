@@ -29,9 +29,6 @@ const ProjectCard = ({ project, index = 0 }) => {
     return undefined;
   }, [hovered, hasPreviewVideo]);
 
-  const displayNumber = String(index + 1).padStart(2, '0');
-  const statusBadgeText = (project.statusCategory || 'ongoing').toUpperCase();
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -47,12 +44,12 @@ const ProjectCard = ({ project, index = 0 }) => {
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
-        <div className="relative aspect-[16/10] sm:aspect-[16/11] overflow-hidden bg-[#102c1c]">
+        <div className="relative w-full shrink-0 aspect-[1616/568] overflow-hidden bg-[#102c1c]">
           <img
             src={project.coverImage}
             alt={`${project.name} - ${project.projectType} in ${project.location}`}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+            className="block h-full w-full object-contain object-center"
           />
 
           {hasPreviewVideo && (
@@ -66,29 +63,11 @@ const ProjectCard = ({ project, index = 0 }) => {
               poster={project.coverImage}
               onCanPlay={() => setVideoReady(true)}
               onError={() => setVideoFailed(true)}
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 pointer-events-none ${
+              className={`absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-500 pointer-events-none ${
                 hovered && videoReady ? 'opacity-100' : 'opacity-0'
               }`}
             />
           )}
-
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-black/20" />
-
-          <div className="absolute left-4 top-4 right-4 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="rounded-full bg-[#fffdf8]/95 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.2em] text-[#102c1c] shadow-sm backdrop-blur-md">
-                {statusBadgeText}
-              </span>
-              {project.status === 'Featured Project' && (
-                <span className="rounded-full border border-white/25 bg-[#102c1c]/80 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.16em] text-[#d8f1dc] backdrop-blur-md">
-                  Featured
-                </span>
-              )}
-            </div>
-            <span className="font-display text-2xl font-light tracking-tight text-white/90 drop-shadow-sm">
-              {displayNumber}
-            </span>
-          </div>
 
           {hasPreviewVideo && (
             <span className="absolute bottom-4 left-4 hidden items-center gap-2 rounded-full border border-white/25 bg-black/40 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-white backdrop-blur-md transition-opacity duration-300 md:flex">

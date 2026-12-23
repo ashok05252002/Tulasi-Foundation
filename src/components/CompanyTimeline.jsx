@@ -57,15 +57,15 @@ const CompanyTimeline = () => {
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col"
             >
-              <div className="relative h-60 sm:h-80 md:h-[400px] w-full overflow-hidden bg-black/60">
+              <div className="relative aspect-[1616/568] w-full overflow-hidden bg-[#1a201c]">
                 <img
                   src={activeItem.image}
                   alt={activeItem.title}
                   loading="lazy"
-                  className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                  className="h-full w-full object-contain object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1a201c] via-black/30 to-black/20" />
-                <span className="absolute top-5 left-5 rounded-full bg-black/55 px-3.5 py-1 text-[11px] font-semibold tracking-wider text-[#D6B563] backdrop-blur-md border border-white/15">
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1a201c]/20 via-transparent to-transparent" />
+                <span className="absolute top-3 left-3 sm:top-5 sm:left-5 rounded-full bg-black/55 px-3 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-[11px] font-semibold tracking-wider text-[#D6B563] backdrop-blur-md border border-white/15">
                   {activeItem.badge}
                 </span>
               </div>
@@ -102,48 +102,47 @@ const CompanyTimeline = () => {
           </button>
         </div>
 
-        <div className="relative mt-14 sm:mt-20 pt-6">
-          <div className="absolute top-1/2 left-0 right-0 h-[2px] -translate-y-1/2 bg-white/20" />
+        <div className="mt-14 sm:mt-16">
+          <div className="no-scrollbar overflow-x-auto px-2 py-3">
+            <div className="relative mx-auto grid min-w-[540px] max-w-3xl grid-cols-3 items-end gap-4 sm:min-w-0 sm:gap-8">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-[16.666%] bottom-4 h-[3px] translate-y-1/2 rounded-full bg-white/25"
+              />
 
-          <div className="relative z-10 flex justify-between items-center max-w-2xl mx-auto px-4">
-            {TIMELINE_DATA.map((item, index) => {
-              const isActive = index === activeIndex;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => setActiveIndex(index)}
-                  className="group relative flex flex-col items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#86efac] rounded-lg p-2"
-                >
-                  <span
-                    className={`mb-3 text-xs sm:text-sm font-semibold tracking-wider transition-all duration-200 ${
-                      isActive
-                        ? 'text-white scale-105 font-bold'
-                        : 'text-white/45 group-hover:text-white/80'
-                    }`}
+              {TIMELINE_DATA.map((item, index) => {
+                const isActive = index === activeIndex;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveIndex(index)}
+                    aria-current={isActive ? 'step' : undefined}
+                    className="group relative z-10 flex flex-col items-center justify-end rounded-xl px-2 pt-2 pb-0 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B563]"
                   >
-                    {item.title}
-                  </span>
-
-                  <div className="relative flex items-center justify-center">
-                    <div
-                      className={`h-3 w-3 sm:h-3.5 sm:w-3.5 rounded-full transition-all duration-300 ${
+                    <span
+                      className={`mb-5 sm:mb-6 whitespace-nowrap text-sm sm:text-base lg:text-[17px] tracking-[0.015em] transition-colors duration-300 ${
                         isActive
-                          ? 'bg-[#D6B563] ring-4 ring-[#D6B563]/35 scale-125'
-                          : 'bg-white/40 group-hover:bg-white group-hover:scale-110'
+                          ? 'font-semibold text-[#D6B563]'
+                          : 'font-medium text-white/80 group-hover:text-white'
                       }`}
-                    />
+                    >
+                      {item.title}
+                    </span>
 
-                    {isActive && (
-                      <motion.div
-                        layoutId="timelinePin"
-                        className="absolute bottom-full mb-1 h-6 w-[2px] bg-[#D6B563]"
-                        transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                    <div className="flex h-8 w-full items-center justify-center">
+                      <span
+                        className={`block rounded-full border-2 border-[#121614] transition-all duration-300 ${
+                          isActive
+                            ? 'h-5 w-5 sm:h-[22px] sm:w-[22px] bg-[#D6B563] ring-4 ring-[#D6B563]/30 shadow-[0_0_16px_rgba(214,181,99,0.55)]'
+                            : 'h-4 w-4 sm:h-[18px] sm:w-[18px] bg-[#b8c4bc] ring-2 ring-white/25 group-hover:bg-white group-hover:ring-white/50'
+                        }`}
                       />
-                    )}
-                  </div>
-                </button>
-              );
-            })}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

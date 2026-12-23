@@ -57,7 +57,7 @@ const ArchitecturalHouseOutline = () => {
         <div className="flex flex-shrink-0 items-center justify-center rounded-2xl bg-[#f3f6ef] px-4 py-3 ring-1 ring-[#10291D]/[0.06]">
           <svg
             viewBox="0 0 220 110"
-            className="h-24 w-48 sm:h-24 sm:w-48"
+            className="h-auto w-full max-w-[192px] sm:h-24 sm:w-48"
             fill="none"
             aria-hidden="true"
           >
@@ -143,7 +143,7 @@ const AboutTeaserSection = () => {
   return (
     <section
       id="about"
-      className="relative scroll-mt-28 md:scroll-mt-32 overflow-hidden border-b border-[#102c1c]/10 bg-[#f7f4ed] px-6 pb-16 pt-16 md:px-10 md:pb-24 md:pt-24 lg:px-14"
+      className="relative scroll-mt-28 md:scroll-mt-32 overflow-hidden border-b border-[#102c1c]/10 bg-[#f7f4ed] px-5 pb-14 pt-14 sm:px-6 sm:pb-16 sm:pt-16 md:px-10 md:pb-24 md:pt-24 lg:px-14"
     >
       {/* Subtle organic landscape contours & soft atmospheric backdrop */}
       <div

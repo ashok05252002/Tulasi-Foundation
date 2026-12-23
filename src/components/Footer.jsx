@@ -4,7 +4,7 @@ import { offices } from '../config/contact';
 import { companyData } from '../data/companyData';
 
 const Footer = () => (
-  <footer className="bg-[#dce8dd] px-6 pb-8 pt-16 text-[#102c1c] md:px-10 lg:px-14">
+  <footer className="bg-[#dce8dd] px-6 pb-10 pt-16 text-[#102c1c] sm:pb-8 md:px-10 lg:px-14">
     <div className="mx-auto max-w-[1500px]">
       <div className="grid gap-12 border-b border-[#102c1c]/15 pb-14 lg:grid-cols-[1fr_1.2fr]">
         <div>
@@ -118,7 +118,7 @@ const Footer = () => (
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 py-6 text-xs text-[#5c6860] sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 py-6 pr-16 text-xs text-[#5c6860] sm:flex-row sm:items-center sm:justify-between sm:pr-28 lg:pr-24">
         <span>© {new Date().getFullYear()} {companyData.name}. All rights reserved.</span>
         <span>{companyData.website} · Kanyakumari &amp; Chennai</span>
       </div>

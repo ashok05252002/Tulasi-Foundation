@@ -115,7 +115,7 @@ const LandownerEnquiryForm = ({ preselectedModel = '' }) => {
         <div className="overflow-hidden rounded-[32px] border border-[#10291D]/10 bg-white shadow-[0_20px_60px_rgba(16,41,29,0.06)]">
           <div className="grid lg:grid-cols-[0.88fr_1.12fr]">
             {/* Left Info Panel */}
-            <div className="flex flex-col justify-between bg-[#10291D] p-8 text-white sm:p-12">
+            <div className="flex flex-col justify-between bg-[#10291D] p-6 text-white sm:p-10 lg:p-12">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#D6B563]">
                   LANDOWNER ENQUIRY
@@ -148,7 +148,7 @@ const LandownerEnquiryForm = ({ preselectedModel = '' }) => {
             </div>
 
             {/* Right Form Panel */}
-            <form onSubmit={handleWhatsAppSubmit} noValidate className="p-7 sm:p-10 lg:p-12">
+            <form onSubmit={handleWhatsAppSubmit} noValidate className="p-6 sm:p-10 lg:p-12">
               <div className="grid gap-5 sm:grid-cols-2">
                 {/* Full Name */}
                 <div>
@@ -266,13 +266,13 @@ const LandownerEnquiryForm = ({ preselectedModel = '' }) => {
                       value={formData.landExtent}
                       onChange={(e) => handleChange('landExtent', e.target.value)}
                       placeholder="e.g. 50"
-                      className="w-full rounded-xl border border-[#10291D]/20 bg-[#F7F4ED]/50 px-4 py-3 text-sm text-[#10291D] outline-none focus:border-[#257318] focus:ring-2 focus:ring-[#257318]/20"
+                      className="min-w-0 w-full rounded-xl border border-[#10291D]/20 bg-[#F7F4ED]/50 px-4 py-3 text-sm text-[#10291D] outline-none focus:border-[#257318] focus:ring-2 focus:ring-[#257318]/20"
                     />
                     <select
                       aria-label="Measurement unit"
                       value={formData.measurementUnit}
                       onChange={(e) => handleChange('measurementUnit', e.target.value)}
-                      className="rounded-xl border border-[#10291D]/20 bg-[#F7F4ED]/50 px-3 py-3 text-sm text-[#10291D] outline-none focus:border-[#257318]"
+                      className="shrink-0 rounded-xl border border-[#10291D]/20 bg-[#F7F4ED]/50 px-3 py-3 text-sm text-[#10291D] outline-none focus:border-[#257318]"
                     >
                       {MEASUREMENT_UNITS.map((unit) => (
                         <option key={unit} value={unit}>

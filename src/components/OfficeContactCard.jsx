@@ -9,7 +9,7 @@ const OfficeContactCard = ({ office, onEnquire }) => {
 
   return (
     <div className="rounded-2xl border border-white/15 bg-white/[0.05] p-5 sm:p-6 text-white backdrop-blur-sm">
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#D6B563]">
             {office.region}

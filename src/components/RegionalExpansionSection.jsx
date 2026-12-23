@@ -93,7 +93,7 @@ const RegionalExpansionSection = () => {
   return (
     <section
       id="expansion"
-      className="relative scroll-mt-28 md:scroll-mt-32 bg-[#10291D] px-6 py-20 text-white md:px-10 md:py-28 lg:px-14 overflow-hidden"
+      className="relative scroll-mt-28 md:scroll-mt-32 bg-[#10291D] px-5 py-16 text-white sm:px-6 sm:py-20 md:px-10 md:py-28 lg:px-14 overflow-hidden"
     >
       {/* Smooth Cream-to-Forest Smudge Transitions */}
       <div
@@ -156,7 +156,7 @@ const RegionalExpansionSection = () => {
 
         {/* Tamil Nadu SVG Map matching reference composition */}
         <div ref={mapRef} className="relative flex items-center justify-center">
-          <div className="relative w-full max-w-[460px] rounded-[28px] border border-white/10 bg-[#143525]/65 p-6 sm:p-8">
+          <div className="relative w-full max-w-[460px] rounded-[28px] border border-white/10 bg-[#143525]/65 p-4 sm:p-8">
             <svg
               viewBox="0 0 360 440"
               className="h-auto w-full"

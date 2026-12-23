@@ -79,7 +79,7 @@ const ProjectDetailPage = () => {
         {/* =====================================================
             1. PROJECT HERO
         ====================================================== */}
-        <section className="relative h-[88svh] min-h-[660px] overflow-hidden bg-[#102c1c] text-white">
+        <section className="relative min-h-[78svh] overflow-hidden bg-[#102c1c] text-white sm:h-[88svh] sm:min-h-[660px]">
           <motion.img
             initial={{ scale: 1.06 }}
             animate={{ scale: 1 }}
@@ -93,11 +93,11 @@ const ProjectDetailPage = () => {
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(6,25,14,0.78)_0%,rgba(6,25,14,0.35)_55%,rgba(6,25,14,0.15)_100%)]" />
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(0deg,rgba(6,25,14,0.72)_0%,rgba(6,25,14,0.2)_40%,transparent_70%)]" />
 
-          <div className="relative mx-auto flex h-full max-w-[1500px] flex-col justify-end px-6 pb-12 md:px-10 md:pb-16 lg:px-14">
+          <div className="relative mx-auto flex min-h-[78svh] max-w-[1500px] flex-col justify-between px-5 pb-12 pt-24 sm:h-full sm:min-h-0 sm:justify-end sm:px-6 sm:pt-0 md:px-10 md:pb-16 lg:px-14">
             {/* Back to Projects */}
             <Link
               to="/projects"
-              className="absolute left-6 top-28 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 transition-colors hover:text-white md:left-10 lg:left-14"
+              className="mb-8 inline-flex w-fit items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 transition-colors hover:text-white sm:absolute sm:left-6 sm:top-28 sm:mb-0 md:left-10 lg:left-14"
             >
               <ArrowLeft size={14} />
               All Projects
@@ -105,12 +105,12 @@ const ProjectDetailPage = () => {
 
             {/* Hero Main Content */}
             <div className="grid gap-8 lg:grid-cols-[1fr_390px] lg:items-end">
-              <div>
+              <div className="min-w-0">
                 <span className="mb-4 inline-block rounded-full bg-white/20 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md">
                   {project.status || 'Active Project'}
                 </span>
 
-                <h1 className="font-display text-[clamp(4.2rem,9.5vw,9.5rem)] font-light leading-[0.84] tracking-[-0.06em]">
+                <h1 className="font-display break-words text-[clamp(2.2rem,8.5vw,4.2rem)] font-light leading-[0.9] tracking-[-0.04em] sm:text-[clamp(4.2rem,9.5vw,9.5rem)] sm:leading-[0.84] sm:tracking-[-0.06em]">
                   {project.name}
                 </h1>
 
@@ -253,18 +253,14 @@ const ProjectDetailPage = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.2 }}
                     transition={{ duration: 0.6, delay: index * 0.06 }}
-                    className="group relative aspect-[4/3] overflow-hidden rounded-[22px] bg-[#102c1c]"
+                    className="group relative aspect-[1616/568] overflow-hidden rounded-[22px] bg-[#102c1c]"
                   >
                     <img
                       src={image}
                       alt={`${project.name} site photo ${index + 1}`}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                      className="h-full w-full object-contain object-center"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                    <span className="absolute bottom-3 left-3 text-[10px] uppercase tracking-wider text-white/85 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      Site View {String(index + 1).padStart(2, '0')}
-                    </span>
                   </motion.div>
                 ))}
               </div>
@@ -350,13 +346,13 @@ const ProjectDetailPage = () => {
           className="bg-[#102c1c] px-6 py-20 text-white md:px-10 md:py-28 lg:px-14"
         >
           <div className="mx-auto max-w-[1500px]">
-            <div className="grid gap-10 rounded-[32px] border border-white/12 bg-[#163a25] p-8 md:p-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+            <div className="grid gap-10 rounded-[32px] border border-white/12 bg-[#163a25] p-6 sm:p-8 md:p-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
               <div>
                 <span className="rounded-full bg-white/10 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#a9d4b5]">
                   Plan A Visit
                 </span>
 
-                <h2 className="font-display mt-5 text-[clamp(2.5rem,5vw,5.2rem)] font-light leading-[0.92] tracking-[-0.05em]">
+                <h2 className="font-display mt-5 break-words text-[clamp(2rem,7.2vw,2.5rem)] font-light leading-[0.96] tracking-[-0.04em] sm:text-[clamp(2.5rem,5vw,5.2rem)] sm:leading-[0.92] sm:tracking-[-0.05em]">
                   See {project.name} in person.
                 </h2>
 

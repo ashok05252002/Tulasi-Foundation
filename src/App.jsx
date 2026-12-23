@@ -7,7 +7,6 @@ import ProjectDetailPage from './pages/ProjectDetailPage';
 import PartnershipPage from './pages/PartnershipPage';
 import ContactPage from './pages/ContactPage';
 import ScrollToTop from './components/ScrollToTop';
-import ChatBot from './components/ChatBot';
 import FloatingActions from './components/FloatingActions';
 
 function App() {
@@ -23,9 +22,8 @@ function App() {
         <Route path="/contact" element={<ContactPage />} />
       </Routes>
 
-      {/* Global floating action stack & Help Desk Chatbot */}
+      {/* Unified floating action dock (WhatsApp & Help Desk Chatbot) */}
       <FloatingActions />
-      <ChatBot />
     </>
   );
 }

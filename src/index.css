@@ -15,6 +15,7 @@
 html {
   scroll-behavior: smooth;
   background: #f7f4ed;
+  overflow-x: clip;
 }
 
 body {
@@ -44,6 +45,10 @@ video {
     font-family: 'Manrope', sans-serif;
     letter-spacing: -0.045em;
   }
+
+  .font-hero-arch {
+    font-family: 'Syne', sans-serif;
+  }
 }
 
 .font-editorial {
@@ -60,6 +65,7 @@ video {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -67,4 +73,28 @@ video {
 
 .text-balance {
   text-wrap: balance;
+}
+
+.floating-actions-dock {
+  right: calc(env(safe-area-inset-right, 0px) + 1rem);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+}
+
+@media (min-width: 640px) {
+  .floating-actions-dock {
+    right: calc(env(safe-area-inset-right, 0px) + 1.5rem);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
+  }
+}
+
+@media (max-height: 500px) and (max-width: 960px) {
+  .floating-actions-dock {
+    right: calc(env(safe-area-inset-right, 0px) + 0.75rem);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 0.625rem);
+  }
+
+  .floating-actions-triggers {
+    flex-direction: row-reverse;
+    align-items: center;
+  }
 }

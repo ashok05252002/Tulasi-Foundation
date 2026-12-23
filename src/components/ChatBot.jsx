@@ -24,7 +24,7 @@ const OPENING_OPTIONS = [
   'I want to know about Tulasi Foundation.',
 ];
 
-const ChatBot = () => {
+const ChatBot = ({ actionButton = null }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [hasUnread, setHasUnread] = useState(true);
   const [inputValue, setInputValue] = useState('');
@@ -202,7 +202,11 @@ const ChatBot = () => {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end font-sans print:hidden sm:bottom-7 sm:right-7">
+    <div
+      className={`floating-actions-dock fixed flex flex-col items-end font-sans print:hidden ${
+        isOpen ? 'z-50' : 'z-40'
+      }`}
+    >
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -210,7 +214,7 @@ const ChatBot = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.94 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="mb-4 flex h-[540px] max-h-[82vh] w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-[22px] bg-[#efeae2] shadow-[0_24px_60px_rgba(16,44,28,0.28)] border border-[#102c1c]/15 sm:w-[390px]"
+            className="mb-3 flex h-[540px] max-h-[calc(100svh-8.5rem-env(safe-area-inset-bottom,0px))] w-[calc(100vw-2rem-env(safe-area-inset-left,0px)-env(safe-area-inset-right,0px))] flex-col overflow-hidden rounded-[22px] bg-[#efeae2] shadow-[0_24px_60px_rgba(16,44,28,0.28)] border border-[#102c1c]/15 sm:mb-4 sm:max-h-[calc(100svh-10rem-env(safe-area-inset-bottom,0px))] sm:w-[390px]"
           >
             {/* Header */}
             <div className="relative z-10 flex items-center justify-between bg-[#0f2c1c] px-4 py-3.5 text-white shadow-md">
@@ -382,51 +386,55 @@ const ChatBot = () => {
         )}
       </AnimatePresence>
 
-      {/* Floating Toggle */}
-      <motion.button
-        onClick={() => setIsOpen((prev) => !prev)}
-        whileHover={{ scale: 1.06 }}
-        whileTap={{ scale: 0.94 }}
-        aria-label={isOpen ? 'Close chat support' : 'Open chat support'}
-        className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-[#1d6b3e] text-white shadow-[0_8px_28px_rgba(16,44,28,0.28)] transition-all hover:bg-[#102c1c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] sm:h-14 sm:w-14"
-      >
-        <AnimatePresence mode="wait">
-          {isOpen ? (
-            <motion.div
-              key="close"
-              initial={{ rotate: -90, opacity: 0 }}
-              animate={{ rotate: 0, opacity: 1 }}
-              exit={{ rotate: 90, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <X size={22} />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="chat"
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="relative"
-            >
-              <MessageCircle size={24} className="fill-current text-white" />
-              {hasUnread && (
-                <span className="absolute -right-1 -top-1 flex h-3 w-3">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
-                  <span className="relative inline-flex h-3 w-3 rounded-full bg-red-500 border border-white" />
-                </span>
-              )}
-            </motion.div>
-          )}
-        </AnimatePresence>
+      {/* Shared Floating Triggers Stack */}
+      <div className="floating-actions-triggers flex flex-col items-center gap-2.5 sm:gap-3">
+        {actionButton}
 
-        {!isOpen && (
-          <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-lg bg-[#102c1c] px-3 py-1.5 text-xs font-medium text-white shadow-lg opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:inline-block">
-            Chat with us
-          </span>
-        )}
-      </motion.button>
+        <motion.button
+          onClick={() => setIsOpen((prev) => !prev)}
+          whileHover={{ scale: 1.06 }}
+          whileTap={{ scale: 0.94 }}
+          aria-label={isOpen ? 'Close chat support' : 'Open chat support'}
+          className="group relative flex h-11 w-11 items-center justify-center rounded-full bg-[#1d6b3e] text-white shadow-[0_8px_28px_rgba(16,44,28,0.28)] transition-all hover:bg-[#102c1c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1d6b3e] sm:h-14 sm:w-14"
+        >
+          <AnimatePresence mode="wait">
+            {isOpen ? (
+              <motion.div
+                key="close"
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                <X size={20} className="sm:h-[22px] sm:w-[22px]" />
+              </motion.div>
+            ) : (
+              <motion.div
+                key="chat"
+                initial={{ scale: 0.8, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.8, opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                className="relative"
+              >
+                <MessageCircle size={22} className="fill-current text-white sm:h-6 sm:w-6" />
+                {hasUnread && (
+                  <span className="absolute -right-1 -top-1 flex h-3 w-3">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
+                    <span className="relative inline-flex h-3 w-3 rounded-full bg-red-500 border border-white" />
+                  </span>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {!isOpen && (
+            <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-lg bg-[#102c1c] px-3 py-1.5 text-xs font-medium text-white shadow-lg opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:inline-block">
+              Chat with us
+            </span>
+          )}
+        </motion.button>
+      </div>
     </div>
   );
 };

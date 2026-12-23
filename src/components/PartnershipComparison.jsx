@@ -111,11 +111,11 @@ const PartnershipComparison = ({ onSelectModel }) => {
           <p className="text-xs leading-5 text-[#5c6860] max-w-2xl">
             All legal, financial, and area-sharing terms are subject to site assessment and the final written agreement executed between the parties.
           </p>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap">
             <button
               type="button"
               onClick={() => scrollToEnquiry('Joint Venture')}
-              className="inline-flex items-center gap-2 rounded-full bg-[#257318] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#10291D]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#257318] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#10291D] sm:w-auto"
             >
               <span>Enquire for Joint Venture</span>
               <ArrowDown size={14} />
@@ -123,7 +123,7 @@ const PartnershipComparison = ({ onSelectModel }) => {
             <button
               type="button"
               onClick={() => scrollToEnquiry('Outright Purchase')}
-              className="inline-flex items-center gap-2 rounded-full border border-[#10291D]/20 bg-[#F7F4ED] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#10291D] transition-colors hover:border-[#10291D]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#10291D]/20 bg-[#F7F4ED] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#10291D] transition-colors hover:border-[#10291D] sm:w-auto"
             >
               <span>Enquire for Outright Sale</span>
               <ArrowDown size={14} />

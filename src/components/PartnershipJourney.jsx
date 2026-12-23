@@ -112,7 +112,7 @@ const PartnershipJourney = ({ onCtaClick }) => {
           <button
             type="button"
             onClick={handleCta}
-            className="inline-flex items-center gap-2 rounded-full bg-[#10291D] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all hover:bg-[#257318] whitespace-nowrap"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#10291D] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all hover:bg-[#257318] whitespace-nowrap sm:w-auto"
           >
             <span>Let&apos;s Talk About Your Land</span>
             <ArrowDown size={14} />

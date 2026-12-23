@@ -90,8 +90,6 @@ const Hero = ({ playVideo = true }) => {
     offset: ['start start', 'end start'],
   });
 
-  const videoY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const videoScale = useTransform(scrollYProgress, [0, 1], [1.01, 1.12]);
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '28%']);
   const textOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
   const scrollProgressScaleX = useTransform(scrollYProgress, [0, 0.85], [0.16, 1]);
@@ -151,24 +149,20 @@ const Hero = ({ playVideo = true }) => {
     <section
       ref={sectionRef}
       id="home"
-      className="relative flex min-h-[100svh] lg:h-[100svh] lg:min-h-[760px] flex-col overflow-hidden bg-[#0a1c12] text-[#F7F4ED]"
+      className="relative flex min-h-[100svh] lg:min-h-[760px] flex-col overflow-hidden bg-[#0a1c12] text-[#F7F4ED]"
     >
-      {/* Background Video with subtle cinematic ambient zoom + scroll parallax */}
+      {/* Stable full-bleed background video without scroll-shake or continuous zoom jitter */}
       <motion.div
-        className="absolute inset-0 will-change-transform"
-        initial={shouldReduceMotion ? false : { scale: 1 }}
-        animate={
-          shouldReduceMotion || !playVideo
-            ? { scale: 1 }
-            : { scale: [1, 1.05, 1] }
-        }
+        className="pointer-events-none absolute inset-0 overflow-hidden bg-[#0a1c12]"
+        initial={shouldReduceMotion ? false : { opacity: 0.88 }}
+        animate={{ opacity: 1 }}
         transition={
           shouldReduceMotion
             ? undefined
-            : { duration: 24, repeat: Infinity, ease: 'easeInOut' }
+            : { duration: 1.1, ease: 'easeOut' }
         }
       >
-        <motion.video
+        <video
           ref={videoRef}
           autoPlay
           muted
@@ -179,11 +173,10 @@ const Hero = ({ playVideo = true }) => {
             e.currentTarget.muted = true;
             if (playVideo) e.currentTarget.play().catch(() => {});
           }}
-          className="h-full w-full object-cover"
-          style={shouldReduceMotion ? undefined : { y: videoY, scale: videoScale }}
+          className="h-full w-full object-cover object-center"
         >
           <source src="/videos/hero/tulasi-hero.mp4" type="video/mp4" />
-        </motion.video>
+        </video>
       </motion.div>
 
       {/* Layered forest-green atmospheric gradients preserving open sky clarity */}
@@ -195,7 +188,7 @@ const Hero = ({ playVideo = true }) => {
 
       {/* Main Content Container */}
       <motion.div
-        className="relative z-10 mx-auto flex w-full max-w-[1500px] flex-1 flex-col justify-between px-6 pb-16 pt-28 sm:px-8 sm:pb-16 sm:pt-32 md:px-10 md:pb-20 md:pt-36 lg:px-14"
+        className="relative z-10 mx-auto flex w-full max-w-[1500px] flex-1 flex-col justify-between px-5 pb-24 pt-20 sm:px-8 sm:pb-16 sm:pt-32 md:px-10 md:pb-20 md:pt-36 lg:px-14"
         style={shouldReduceMotion ? undefined : { y: textY, opacity: textOpacity }}
       >
         {/* Top Architectural Metadata Row */}
@@ -205,7 +198,7 @@ const Hero = ({ playVideo = true }) => {
           transition={{ duration: 0.75, delay: playVideo ? 0.16 : 0, ease: [0.16, 1, 0.3, 1] }}
           className="flex flex-wrap items-center justify-between gap-4 pb-2"
         >
-          <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#F7F4ED]/90 sm:text-xs">
+          <span className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#F7F4ED]/90 sm:text-xs sm:tracking-[0.3em]">
             {companyData.hero.eyebrow}
           </span>
 
@@ -219,13 +212,12 @@ const Hero = ({ playVideo = true }) => {
         </motion.div>
 
         {/* Primary Asymmetric Composition */}
-        <div className="my-auto grid items-end gap-10 py-8 sm:py-10 lg:grid-cols-[1.26fr_420px] lg:gap-14 xl:grid-cols-[1.3fr_440px]">
+        <div className="my-auto grid items-end gap-5 py-3 sm:gap-10 sm:py-10 lg:grid-cols-[1.26fr_420px] lg:gap-14 xl:grid-cols-[1.3fr_440px]">
           {/* Left Column: Monumental Display Typography + Editorial Statistics */}
           <div>
             <h1 className="max-w-5xl">
               <span
-                className="font-display block font-light leading-[0.98] tracking-[-0.04em] text-[#F7F4ED]/95"
-                style={{ fontSize: 'clamp(2.7rem, 5.8vw, 6.4rem)' }}
+                className="font-display block text-[clamp(2.15rem,8.4vw,2.7rem)] font-light leading-[0.98] tracking-[-0.04em] text-[#F7F4ED]/95 sm:text-[clamp(2.7rem,5.8vw,6.4rem)]"
               >
                 {HEADING_WORDS.map((word, index) => (
                   <span
@@ -253,11 +245,11 @@ const Hero = ({ playVideo = true }) => {
                 ))}
               </span>
 
-              <span className="-ml-1 mt-1 block overflow-hidden px-1 pb-3 pr-4">
+              <span className="-ml-1 mt-1 block overflow-hidden px-1 pb-3 pr-2 sm:pr-4">
                 <motion.span
-                  className="font-editorial inline-block bg-gradient-to-r from-[#F3DF9E] via-[#D8B663] to-[#B78F3E] bg-clip-text pl-1 pr-3 italic font-normal leading-[0.93] tracking-[-0.02em] text-transparent"
+                  className="font-editorial inline-block pl-1 pr-2 text-[clamp(2.35rem,10.2vw,3.4rem)] italic font-medium leading-[0.93] tracking-[-0.02em] text-[#BFA052] sm:pr-3 sm:text-[clamp(3.4rem,7.9vw,8.35rem)]"
                   style={{
-                    fontSize: 'clamp(3.4rem, 7.9vw, 8.35rem)',
+                    WebkitTextStroke: '0.45px rgba(191, 160, 82, 0.35)',
                   }}
                   initial={
                     shouldReduceMotion
@@ -285,19 +277,19 @@ const Hero = ({ playVideo = true }) => {
               initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: playVideo ? 1 : 0, y: playVideo ? 0 : 18 }}
               transition={{ duration: 0.8, delay: playVideo ? 0.78 : 0, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-7 max-w-2xl border-t border-white/15 pt-5 sm:mt-10 sm:pt-6"
+              className="mt-4 max-w-2xl border-t border-white/15 pt-3 sm:mt-10 sm:pt-6"
             >
-              <div className="grid grid-cols-3 gap-5 sm:gap-10">
+              <div className="grid grid-cols-3 items-start gap-3 sm:gap-10">
                 {HERO_STATS.map((stat) => (
                   <div
                     key={stat.label}
-                    className="group py-1 transition-colors duration-300"
+                    className="group min-w-0 py-1 transition-colors duration-300"
                   >
-                    <p className="font-display text-2xl font-light tracking-[-0.03em] text-[#F7F4ED] transition-colors duration-300 group-hover:text-white sm:text-4xl md:text-[2.75rem] md:leading-none">
+                    <p className="font-display text-[1.45rem] font-light leading-none tracking-[-0.03em] text-[#F7F4ED] transition-colors duration-300 group-hover:text-white sm:text-4xl md:text-[2.75rem] md:leading-none">
                       <HeroStatValue stat={stat} start={playVideo} />
                     </p>
 
-                    <p className="mt-2 text-[9.5px] font-medium uppercase tracking-[0.15em] text-[#CBD4CE]/85 transition-colors duration-300 group-hover:text-[#F7F4ED] sm:text-[11px] sm:tracking-[0.18em]">
+                    <p className="mt-2 text-[9px] font-medium uppercase leading-[1.35] tracking-[0.09em] text-[#CBD4CE]/85 transition-colors duration-300 group-hover:text-[#F7F4ED] sm:text-[11px] sm:leading-normal sm:tracking-[0.18em]">
                       {stat.label}
                     </p>
                   </div>
@@ -313,17 +305,17 @@ const Hero = ({ playVideo = true }) => {
             transition={{ duration: 0.85, delay: playVideo ? 0.68 : 0, ease: [0.16, 1, 0.3, 1] }}
             className="lg:pb-1"
           >
-            <p className="max-w-md text-sm leading-[1.75] text-[#CBD4CE] sm:text-base md:text-[1.075rem] md:leading-[1.8]">
+            <p className="max-w-md text-[14.5px] leading-[1.7] text-[#CBD4CE] sm:text-base md:text-[1.075rem] md:leading-[1.8]">
               <span className="font-medium text-[#E8CE82]">DTCP-approved</span> layouts and{' '}
               <span className="text-[#F7F4ED]">quality construction</span>, from the team behind{' '}
               <span className="font-medium text-[#E8CE82]">AJRA Garden</span> projects in Kanyakumari.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5 sm:mt-8 sm:gap-4">
+            <div className="mt-4 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <a
                 href="#projects"
                 onClick={(e) => handleSmoothJump(e, '#projects')}
-                className="group inline-flex items-center gap-3 rounded-full bg-[#F7F4ED] py-2.5 pl-6 pr-2.5 text-sm font-semibold tracking-wide text-[#10291D] transition-colors duration-300 hover:bg-[#D6B563] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B563] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1c12]"
+                className="group inline-flex min-h-[48px] w-full items-center justify-between gap-3 rounded-full bg-[#F7F4ED] py-2 pl-5 pr-2 text-sm font-semibold tracking-wide text-[#10291D] transition-colors duration-300 hover:bg-[#D6B563] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B563] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1c12] sm:min-h-0 sm:w-auto sm:justify-start sm:py-2.5 sm:pl-6 sm:pr-2.5"
               >
                 <span>Explore Projects</span>
                 <span className="relative grid h-8 w-8 place-items-center overflow-hidden rounded-full bg-[#10291D] text-[#F7F4ED] transition-colors duration-300">
@@ -341,7 +333,7 @@ const Hero = ({ playVideo = true }) => {
               <a
                 href="#contact"
                 onClick={(e) => handleSmoothJump(e, '#contact')}
-                className="group inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-[#0a1e13]/65 px-6 py-3.5 text-sm font-semibold tracking-wide text-[#F7F4ED] transition-all duration-300 hover:border-[#D6B563]/80 hover:bg-[#10291D] hover:text-[#F3DF9E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B563] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1c12]"
+                className="group inline-flex min-h-[48px] w-full items-center justify-between gap-2.5 rounded-full border border-white/30 bg-[#0a1e13]/65 px-5 py-3 text-sm font-semibold tracking-wide text-[#F7F4ED] transition-all duration-300 hover:border-[#D6B563]/80 hover:bg-[#10291D] hover:text-[#F3DF9E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B563] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a1c12] sm:min-h-0 sm:w-auto sm:justify-start sm:px-6 sm:py-3.5"
               >
                 <span>Book Site Visit</span>
                 <ArrowUpRight
@@ -358,7 +350,7 @@ const Hero = ({ playVideo = true }) => {
           initial={shouldReduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: playVideo ? 1 : 0 }}
           transition={{ duration: 0.8, delay: playVideo ? 0.92 : 0 }}
-          className="relative flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-4 text-[10.5px] uppercase tracking-[0.22em] text-[#CBD4CE]/80 sm:flex-row sm:items-center sm:pt-5 sm:text-xs"
+          className="relative flex flex-col items-start justify-between gap-3.5 border-t border-white/15 pt-4 pr-16 text-[10px] uppercase leading-relaxed tracking-[0.18em] text-[#CBD4CE]/80 sm:flex-row sm:items-center sm:gap-3 sm:pt-5 sm:pr-28 sm:text-xs sm:leading-normal sm:tracking-[0.22em] lg:pr-24"
         >
           <motion.span
             className="pointer-events-none absolute left-0 top-0 h-px w-full origin-left bg-gradient-to-r from-[#D6B563]/85 via-[#D6B563]/40 to-transparent"

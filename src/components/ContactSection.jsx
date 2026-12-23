@@ -31,11 +31,11 @@ const ContactSection = () => {
     <section id="contact" className="scroll-mt-28 md:scroll-mt-32 bg-[#dce8dd] px-4 py-6 md:px-6 md:py-8">
       <div className="mx-auto max-w-[1560px] overflow-hidden rounded-[34px] bg-[#163a25] text-white">
         <div className="grid lg:grid-cols-[1.08fr_.92fr]">
-          <div className="p-7 md:p-12 lg:p-14 xl:p-16">
+          <div className="p-6 sm:p-7 md:p-12 lg:p-14 xl:p-16">
             <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#D6B563]">
               Start a conversation
             </p>
-            <h2 className="font-display max-w-4xl text-[clamp(2.8rem,5.8vw,5.4rem)] font-light leading-[0.92] tracking-[-0.05em]">
+            <h2 className="font-display max-w-4xl text-[clamp(2.2rem,8vw,2.8rem)] font-light leading-[0.92] tracking-[-0.05em] sm:text-[clamp(2.8rem,5.8vw,5.4rem)]">
               See the project. Feel the place.
             </h2>
             <p className="mt-6 max-w-xl text-base leading-7 text-white/75">
@@ -49,7 +49,7 @@ const ContactSection = () => {
             </div>
           </div>
 
-          <div className="bg-[#fffdf8] p-7 text-[#102c1c] md:p-12 lg:p-14">
+          <div className="bg-[#fffdf8] p-6 text-[#102c1c] sm:p-7 md:p-12 lg:p-14">
             <div className="mb-6 flex items-center justify-between">
               <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[#102c1c]">
                 Schedule a Site Visit

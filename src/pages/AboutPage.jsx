@@ -107,7 +107,7 @@ const AboutPage = () => {
 
       <main className="overflow-hidden">
         {/* TOP BRAND BANNER */}
-        <section className="pt-28 pb-4 md:pt-36 md:pb-6 text-center">
+        <section className="pt-24 pb-4 sm:pt-28 md:pt-36 md:pb-6 text-center">
           <motion.div
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -141,7 +141,7 @@ const AboutPage = () => {
               <div className="absolute inset-0 bg-gradient-to-r from-[#edd9ba]/90 via-[#edd9ba]/45 to-transparent sm:w-3/5 pointer-events-none" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-white/70 via-white/20 to-transparent" />
 
-              <div className="absolute inset-y-0 left-0 z-10 flex flex-col justify-center px-7 sm:px-12 md:px-16 lg:px-20 max-w-md sm:max-w-xl md:max-w-2xl">
+              <div className="absolute inset-y-0 left-0 z-10 flex flex-col justify-center px-5 py-8 sm:px-12 sm:py-0 md:px-16 lg:px-20 max-w-md sm:max-w-xl md:max-w-2xl">
                 <motion.div
                   initial={{ opacity: 0, x: -28 }}
                   animate={{ opacity: 1, x: 0 }}
@@ -290,7 +290,7 @@ const AboutPage = () => {
               </h2>
             </motion.div>
 
-            <div className="grid gap-6 sm:gap-8 md:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 sm:gap-8">
               {DEVELOP_CATEGORIES.map((cat, idx) => (
                 <motion.div
                   key={cat.title}
@@ -298,7 +298,7 @@ const AboutPage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: idx * 0.12 }}
-                  className="flex flex-col justify-between rounded-[24px] border border-black/8 bg-[#faf8f4] p-8 transition-all duration-300 hover:border-[#1d6b3e]/40 hover:shadow-xl hover:-translate-y-1"
+                  className="flex flex-col justify-between rounded-[24px] border border-black/8 bg-[#faf8f4] p-6 transition-all duration-300 hover:border-[#1d6b3e]/40 hover:shadow-xl hover:-translate-y-1 sm:p-7 lg:p-8"
                 >
                   <div>
                     <span className="text-xs font-semibold tracking-[0.2em] text-[#1d6b3e]">
@@ -337,7 +337,7 @@ const AboutPage = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="rounded-[32px] bg-[#102c1c] px-8 py-14 text-center text-white sm:px-14 sm:py-18 shadow-[0_24px_70px_rgba(16,44,28,0.2)]"
+              className="rounded-[24px] sm:rounded-[32px] bg-[#102c1c] px-5 py-10 text-center text-white sm:px-14 sm:py-16 shadow-[0_24px_70px_rgba(16,44,28,0.2)]"
             >
               <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.28em] text-[#D6B563]">
                 NEXT STEPS
@@ -349,16 +349,16 @@ const AboutPage = () => {
                 Explore our AJRA Garden projects in Kanyakumari or speak with us about Joint Venture and Outright Purchase opportunities.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                 <Link
                   to="/projects"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#102c1c] transition-all hover:bg-[#86efac]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#102c1c] transition-all hover:bg-[#86efac] sm:w-auto"
                 >
                   Explore Projects <ArrowUpRight size={15} />
                 </Link>
                 <Link
                   to="/partnership"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#D6B563]/60 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#D6B563] transition-all hover:bg-[#D6B563] hover:text-[#102c1c]"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#D6B563]/60 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#D6B563] transition-all hover:bg-[#D6B563] hover:text-[#102c1c] sm:w-auto"
                 >
                   Partner With Us
                 </Link>
