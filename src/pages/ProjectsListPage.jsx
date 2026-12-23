@@ -8,6 +8,13 @@ import { mockProjects } from '../data/mockProjects';
 
 const TABS = [
   {
+    id: 'all',
+    label: 'ALL PROJECTS',
+    titleWord: 'Portfolio',
+    description:
+      'Explore our complete portfolio of live constructions, upcoming concepts, and delivered communities.',
+  },
+  {
     id: 'ongoing',
     label: 'ONGOING PROJECTS',
     titleWord: 'Ongoing',
@@ -28,13 +35,6 @@ const TABS = [
     description:
       'Successfully delivered AJRA Garden projects in Kanyakumari district.',
   },
-  {
-    id: 'all',
-    label: 'ALL PROJECTS',
-    titleWord: 'Portfolio',
-    description:
-      'Explore our complete portfolio of live constructions, upcoming concepts, and delivered communities.',
-  },
 ];
 
 const ProjectsListPage = () => {
@@ -45,7 +45,7 @@ const ProjectsListPage = () => {
     if (stageParam && TABS.some((t) => t.id === stageParam)) {
       return stageParam;
     }
-    return 'ongoing';
+    return 'all';
   });
 
   useEffect(() => {
